@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "WalletCommunity",
+    "slug": "wallet-community",
+    "scheme": "walletcommunity",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": { "resizeMode": "contain", "backgroundColor": "#0a0a0a" },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "newArchEnabled": true,
+            "packagingOptions": {
+              "pickFirst": ["**/libc++_shared.so"],
+              "exclude": [],
+              "merge": [],
+              "doNotStrip": []
+            }
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.breez.walletcommunity"
+    },
+    "android": {
+      "package": "tech.breez.walletcommunity",
+      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE"]
+    },
+    "extra": {
+      "breezApiKey": "YOUR_API_KEY",
+      "nostrRelays": "wss://relay.damus.io,wss://nos.lol"
+    }
+  }
+}

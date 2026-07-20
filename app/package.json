@@ -1,0 +1,31 @@
+{
+  "name": "wallet-community",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "prebuild": "expo prebuild --clean"
+  },
+  "dependencies": {
+    "@breeztech/breez-sdk-liquid-react-native": "^0.12.4",
+    "babel-preset-expo": "~57.0.0",
+    "buffer": "^6.0.3",
+    "expo": "~57.0.7",
+    "expo-build-properties": "~57.0.6",
+    "expo-constants": "~57.0.6",
+    "expo-dev-client": "~57.0.7",
+    "expo-file-system": "~57.0.1",
+    "nostr-tools": "^2.7.2",
+    "react": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-get-random-values": "^1.11.0",
+    "toqr": "^0.1.1",
+    "typescript": "~6.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@types/react": "~19.2.4"
+  }
+}
