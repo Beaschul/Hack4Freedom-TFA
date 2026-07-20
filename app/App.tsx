@@ -18,6 +18,7 @@ import {
   disconnectWallet,
   getBalanceSats,
   hasStoredMnemonic,
+  isTestnet,
   isValidMnemonic,
   payInvoice,
   type WalletStatus,
@@ -30,44 +31,54 @@ import {
 } from "./src/nostr";
 import { QrCode } from "./src/QrCode";
 
+type Tab = "wallet" | "nostr";
+
 export default function App() {
-  // Wallet state
+  const [tab, setTab] = useState<Tab>("wallet");
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.content}>
+        {tab === "wallet" ? <WalletTab /> : <NostrTab />}
+      </View>
+
+      <View style={styles.tabBar}>
+        <Pressable
+          style={[styles.tab, tab === "wallet" && styles.tabActive]}
+          onPress={() => setTab("wallet")}
+        >
+          <Text style={[styles.tabText, tab === "wallet" && styles.tabTextActive]}>⚡ Wallet</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.tab, tab === "nostr" && styles.tabActive]}
+          onPress={() => setTab("nostr")}
+        >
+          <Text style={[styles.tabText, tab === "nostr" && styles.tabTextActive]}>💬 Nostr</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+function WalletTab() {
   const [wallet, setWallet] = useState<WalletStatus>("idle");
   const [balance, setBalance] = useState<number | null>(null);
   const [walletError, setWalletError] = useState<string | null>(null);
 
-  // Send modal
   const [sendOpen, setSendOpen] = useState(false);
   const [invoice, setInvoice] = useState("");
   const [paying, setPaying] = useState(false);
 
-  // Receive modal
   const [recvOpen, setRecvOpen] = useState(false);
   const [recvAmount, setRecvAmount] = useState("");
   const [recvInvoice, setRecvInvoice] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
 
-  // Nostr state
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [draft, setDraft] = useState("");
-  const [posting, setPosting] = useState(false);
-  const [pk] = useState(getPubkey());
-
-  // Onboarding: choose between creating a new wallet or restoring from a phrase.
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [restorePhrase, setRestorePhrase] = useState("");
 
-  // Recovery-phrase reveal modal: shown once after a brand-new wallet is created
-  // so the user can copy/save their 12 words. They must dismiss it to continue.
   const [seedModalOpen, setSeedModalOpen] = useState(false);
   const [currentMnemonic, setCurrentMnemonic] = useState<string | null>(null);
-
-  useEffect(() => {
-    const unsub = subscribeFeed((p) =>
-      setPosts((cur) => (cur.some((x) => x.id === p.id) ? cur : [p, ...cur].slice(0, 200)))
-    );
-    return unsub;
-  }, []);
 
   const connect = async (mnemonic?: string) => {
     setWallet("connecting");
@@ -128,26 +139,10 @@ export default function App() {
     }
   };
 
-  const doPost = async () => {
-    const text = draft.trim();
-    if (!text) return;
-    setPosting(true);
-    Keyboard.dismiss();
-    try {
-      await publishPost(text);
-      setDraft("");
-    } catch (e) {
-      Alert.alert("Post failed", e instanceof Error ? e.message : String(e));
-    } finally {
-      setPosting(false);
-    }
-  };
-
   return (
-    <View style={styles.screen}>
-      {/* Wallet card */}
+    <View style={styles.tabContent}>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>⚡ Wallet</Text>
+        <Text style={styles.cardTitle}>⚡ Wallet{isTestnet() ? "  ·  TESTNET" : ""}</Text>
         {wallet === "connected" ? (
           <>
             <Text style={styles.balance}>{balance ?? 0} sats</Text>
@@ -178,38 +173,6 @@ export default function App() {
           </>
         )}
       </View>
-
-      {/* Compose */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>💬 Post to community</Text>
-        <Text style={styles.mono}>you: {pk.slice(0, 16)}…</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="What's on your mind?"
-          placeholderTextColor="#666"
-          value={draft}
-          onChangeText={setDraft}
-          multiline
-        />
-        <Pressable style={[styles.btn, styles.btnPrimary]} onPress={doPost} disabled={posting}>
-          {posting ? <ActivityIndicator color="#1a1a1a" /> : <Text style={styles.btnText}>Post</Text>}
-        </Pressable>
-      </View>
-
-      {/* Feed */}
-      <Text style={styles.feedTitle}>Community feed</Text>
-      <FlatList
-        data={posts}
-        keyExtractor={(i) => i.id}
-        renderItem={({ item }) => (
-          <View style={styles.post}>
-            <Text style={styles.postMeta}>{item.pubkey.slice(0, 12)}… · {timeAgo(item.created_at)}</Text>
-            <Text style={styles.postContent}>{item.content}</Text>
-          </View>
-        )}
-        ListEmptyComponent={<Text style={styles.empty}>Waiting for notes…</Text>}
-        contentContainerStyle={{ paddingBottom: 24 }}
-      />
 
       {/* Send modal */}
       <Modal visible={sendOpen} transparent animationType="slide" onRequestClose={() => setSendOpen(false)}>
@@ -331,6 +294,71 @@ export default function App() {
   );
 }
 
+function NostrTab() {
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [draft, setDraft] = useState("");
+  const [posting, setPosting] = useState(false);
+  const [pk] = useState(getPubkey);
+
+  // Only subscribe to the Nostr feed while this tab is mounted (i.e. in view).
+  // Switching away unmounts NostrTab and closes the relay subscriptions.
+  useEffect(() => {
+    const unsub = subscribeFeed((p) =>
+      setPosts((cur) => (cur.some((x) => x.id === p.id) ? cur : [p, ...cur].slice(0, 200)))
+    );
+    return unsub;
+  }, []);
+
+  const doPost = async () => {
+    const text = draft.trim();
+    if (!text) return;
+    setPosting(true);
+    Keyboard.dismiss();
+    try {
+      await publishPost(text);
+      setDraft("");
+    } catch (e) {
+      Alert.alert("Post failed", e instanceof Error ? e.message : String(e));
+    } finally {
+      setPosting(false);
+    }
+  };
+
+  return (
+    <View style={styles.tabContent}>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>💬 Post to community</Text>
+        <Text style={styles.mono}>you: {pk.slice(0, 16)}…</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="What's on your mind?"
+          placeholderTextColor="#666"
+          value={draft}
+          onChangeText={setDraft}
+          multiline
+        />
+        <Pressable style={[styles.btn, styles.btnPrimary]} onPress={doPost} disabled={posting}>
+          {posting ? <ActivityIndicator color="#1a1a1a" /> : <Text style={styles.btnText}>Post</Text>}
+        </Pressable>
+      </View>
+
+      <Text style={styles.feedTitle}>Community feed</Text>
+      <FlatList
+        data={posts}
+        keyExtractor={(i) => i.id}
+        renderItem={({ item }) => (
+          <View style={styles.post}>
+            <Text style={styles.postMeta}>{item.pubkey.slice(0, 12)}… · {timeAgo(item.created_at)}</Text>
+            <Text style={styles.postContent}>{item.content}</Text>
+          </View>
+        )}
+        ListEmptyComponent={<Text style={styles.empty}>Waiting for notes…</Text>}
+        contentContainerStyle={{ paddingBottom: 24 }}
+      />
+    </View>
+  );
+}
+
 function timeAgo(ts: number): string {
   const s = Math.floor(Date.now() / 1000) - ts;
   if (s < 60) return `${s}s`;
@@ -340,7 +368,9 @@ function timeAgo(ts: number): string {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#0a0a0a", padding: 16 },
+  screen: { flex: 1, backgroundColor: "#0a0a0a" },
+  content: { flex: 1, padding: 16 },
+  tabContent: { flex: 1 },
   card: { backgroundColor: "#141414", borderRadius: 12, padding: 14, marginBottom: 12 },
   cardTitle: { color: "#f7931a", fontWeight: "700", fontSize: 15, marginBottom: 8 },
   balance: { color: "#fff", fontSize: 28, fontWeight: "700", marginBottom: 10 },
@@ -373,4 +403,15 @@ const styles = StyleSheet.create({
   hint: { color: "#666", fontSize: 11, marginTop: 10, lineHeight: 16 },
   warn: { color: "#ffb454", fontSize: 12, marginBottom: 12, lineHeight: 18 },
   mnemonic: { color: "#9bd", fontFamily: "monospace", fontSize: 14, marginBottom: 14, flexWrap: "wrap", lineHeight: 22 },
+  tabBar: {
+    flexDirection: "row",
+    backgroundColor: "#111",
+    borderTopWidth: 1,
+    borderTopColor: "#222",
+    paddingBottom: 4,
+  },
+  tab: { flex: 1, paddingVertical: 14, alignItems: "center" },
+  tabActive: { borderTopWidth: 2, borderTopColor: "#f7931a" },
+  tabText: { color: "#666", fontWeight: "700", fontSize: 14 },
+  tabTextActive: { color: "#f7931a" },
 });

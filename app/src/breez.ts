@@ -21,11 +21,42 @@ export type WalletStatus = "idle" | "connecting" | "connected" | "error";
 
 let sdk: BindingLiquidSdkInterface | null = null;
 
+// The Liquid network is configured via app.json → expo.extra.liquidNetwork
+// ("mainnet" | "testnet" | "regtest"). The persisted mnemonic and the SDK's
+// on-disk state directory are namespaced per network so switching networks
+// (e.g. mainnet ↔ testnet) does not corrupt the other wallet's state or reuse
+// the same wallet file across chains.
+function readNetwork(): LiquidNetwork {
+  const raw = (Constants.expoConfig?.extra?.liquidNetwork as string | undefined) ?? "mainnet";
+  switch (raw.toLowerCase()) {
+    case "testnet": return LiquidNetwork.Testnet;
+    case "regtest": return LiquidNetwork.Regtest;
+    default: return LiquidNetwork.Mainnet;
+  }
+}
+
+const NETWORK = readNetwork();
+
+function networkTag(): string {
+  if (NETWORK === LiquidNetwork.Testnet) return "testnet";
+  if (NETWORK === LiquidNetwork.Regtest) return "regtest";
+  return "mainnet";
+}
+
+export function getNetwork(): LiquidNetwork {
+  return NETWORK;
+}
+
+export function isTestnet(): boolean {
+  return NETWORK === LiquidNetwork.Testnet;
+}
+
 // Persist the recovery phrase in the app's sandboxed documents directory so the
 // same wallet is reopened on every launch. NOTE: this is a plain file, not
 // SecureStorage — anyone with the device can read it. For production prefer
 // `expo-secure-store` (requires a native rebuild) and never log the phrase.
-const MNEMONIC_FILE = "wallet-mnemonic.txt";
+// Namespaced per network so a mainnet wallet and a testnet wallet can coexist.
+const MNEMONIC_FILE = `wallet-mnemonic-${networkTag()}.txt`;
 
 function mnemonicPath(): File {
   return new File(Paths.document, MNEMONIC_FILE);
@@ -83,12 +114,13 @@ export async function connectWallet(
     throw new Error("Set expo.extra.breezApiKey in app.json first.");
   }
 
-  const config = await defaultConfig(LiquidNetwork.Mainnet, apiKey);
+  const config = await defaultConfig(NETWORK, apiKey);
 
   // The SDK needs a writable directory for its state. The platform default can
   // resolve to a read-only location on Android, so point it explicitly at the
-  // app's internal (sandboxed) document directory.
-  const workingDir = new Directory(Paths.document, "breezSdkLiquid");
+  // app's internal (sandboxed) document directory. Namespace by network so
+  // mainnet/testnet state files don't collide.
+  const workingDir = new Directory(Paths.document, `breezSdkLiquid-${networkTag()}`);
   if (!workingDir.exists) {
     workingDir.create();
   }
