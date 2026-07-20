@@ -1,0 +1,8 @@
+{
+  "android": {
+    "package": "com.anonymous.walletcommunity"
+  },
+  "ios": {
+    "bundleIdentifier": "com.anonymous.walletcommunity"
+  }
+}
