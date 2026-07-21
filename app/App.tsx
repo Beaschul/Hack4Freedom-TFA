@@ -17,12 +17,15 @@ import {
   createInvoice,
   disconnectWallet,
   getBalanceSats,
+  getEnv,
+  getNetwork,
   hasStoredMnemonic,
-  isTestnet,
+  isProd,
   isValidMnemonic,
   payInvoice,
   type WalletStatus,
 } from "./src/breez";
+import { LiquidNetwork } from "@breeztech/breez-sdk-liquid-react-native";
 import {
   getPubkey,
   publishPost,
@@ -142,7 +145,7 @@ function WalletTab() {
   return (
     <View style={styles.tabContent}>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>⚡ Wallet{isTestnet() ? "  ·  TESTNET" : ""}</Text>
+        <Text style={styles.cardTitle}>⚡ Wallet{getNetwork() === LiquidNetwork.Regtest ? "  ·  REGTEST" : ""}{getEnv() !== "prod" ? `  ·  ${getEnv().toUpperCase()}` : ""}</Text>
         {wallet === "connected" ? (
           <>
             <Text style={styles.balance}>{balance ?? 0} sats</Text>

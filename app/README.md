@@ -3,6 +3,11 @@
 A simple app that combines a **Lightning wallet** (Breez SDK Liquid)
 with a **community text feed** powered by Nostr.
 
+> **Developing with regtest?** See **[REGTEST.md](./REGTEST.md)** for the
+> full Docker sandbox guide (start/stop, port conflicts, troubleshooting).
+> The Breez SDK Liquid does **not** support testnet — regtest is the only
+> sandbox.
+
 ## Features
 
 - **Wallet** (Breez SDK Liquid): connect, see balance, pay a
@@ -57,9 +62,12 @@ The first build downloads a lot of Gradle/CocoaPods deps — be patient.
 - The wallet uses `@breeztech/breez-sdk-liquid-react-native` (Liquid
   implementation). After changing the SDK dependency, regenerate native
   folders with `npx expo prebuild --clean` before rebuilding.
-- The wallet seed in `src/breez.ts` is a **placeholder**. In production,
-  generate a real 32-byte secret and persist it in secure storage — using the
-  placeholder on a real device will put funds at risk.
+- The wallet generates a **12-word BIP-39 mnemonic** on first run and
+  persists it to the app's documents directory. For production, switch to
+  `expo-secure-store` (requires a native rebuild) — the current file-based
+  storage is readable by anyone with device access.
+- Dev builds default to **regtest**. The app shows a `REGTEST · DEV` badge
+  on the wallet card. Use `APP_ENV=prod` for mainnet builds (real funds).
 - The Nostr identity in `src/nostr.ts` is generated in-memory and changes on
   every app restart. Persist the secret key in secure storage for a stable
   identity.

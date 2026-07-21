@@ -1,6 +1,7 @@
 import Constants from "expo-constants";
 import { Directory, File, Paths } from "expo-file-system";
 import {
+  BlockchainExplorer,
   connect,
   defaultConfig,
   LiquidNetwork,
@@ -41,6 +42,17 @@ function networkTag(): string {
   if (NETWORK === LiquidNetwork.Testnet) return "testnet";
   if (NETWORK === LiquidNetwork.Regtest) return "regtest";
   return "mainnet";
+}
+
+// `env` is set by app.config.js from the `APP_ENV` shell variable at build time
+// ("dev" by default, "prod" for production builds). Used for an on-screen badge
+// so you always know which build you're running.
+export function getEnv(): string {
+  return (Constants.expoConfig?.extra?.env as string | undefined) ?? "dev";
+}
+
+export function isProd(): boolean {
+  return getEnv() === "prod";
 }
 
 export function getNetwork(): LiquidNetwork {
@@ -105,21 +117,57 @@ export interface ConnectResult {
   isNew: boolean;
 }
 
+/**
+ * Replace `localhost` / `127.0.0.1` in a BlockchainExplorer URL with `host`.
+ * The SDK's regtest default config uses localhost for its Electrum/Esplora
+ * backends; on a device that loopback doesn't reach the dev machine.
+ */
+function remapExplorerHost(
+  explorer: BlockchainExplorer,
+  host: string
+): BlockchainExplorer {
+  const inner = explorer.inner as { url: string; useWaterfalls?: boolean };
+  const url = inner.url.replace(/localhost|127\.0\.0\.1/, host);
+  if (explorer.tag === "Electrum") {
+    return new BlockchainExplorer.Electrum({ url });
+  }
+  return new BlockchainExplorer.Esplora({
+    url,
+    useWaterfalls: inner.useWaterfalls ?? false,
+  });
+}
+
 export async function connectWallet(
   onEvent: (e: SdkEvent) => void,
   opts?: { mnemonic?: string }
 ): Promise<ConnectResult> {
   const apiKey = Constants.expoConfig?.extra?.breezApiKey as string;
-  if (!apiKey || apiKey.startsWith("REPLACE_")) {
-    throw new Error("Set expo.extra.breezApiKey in app.json first.");
+  // Regtest doesn't need a Breez API key (the SDK's regtest config ignores it).
+  // Mainnet requires one.
+  if (NETWORK !== LiquidNetwork.Regtest) {
+    if (!apiKey || apiKey.startsWith("REPLACE_")) {
+      throw new Error("Set expo.extra.breezApiKey in app.json first.");
+    }
   }
 
   const config = await defaultConfig(NETWORK, apiKey);
 
+  // Regtest: the SDK's default config points every service at `localhost`, but
+  // on an Android device/emulator localhost is the device itself — not the dev
+  // machine running the Docker stack. Remap all the URLs we can reach through
+  // `regtestHost` (10.0.2.2 on the Android emulator = host's 127.0.0.1).
+  if (NETWORK === LiquidNetwork.Regtest) {
+    const regtestHost =
+      (Constants.expoConfig?.extra?.regtestHost as string | undefined) || "10.0.2.2";
+    config.liquidExplorer = remapExplorerHost(config.liquidExplorer, regtestHost);
+    config.bitcoinExplorer = remapExplorerHost(config.bitcoinExplorer, regtestHost);
+    config.syncServiceUrl = config.syncServiceUrl?.replace(/localhost|127\.0\.0\.1/, regtestHost);
+  }
+
   // The SDK needs a writable directory for its state. The platform default can
   // resolve to a read-only location on Android, so point it explicitly at the
   // app's internal (sandboxed) document directory. Namespace by network so
-  // mainnet/testnet state files don't collide.
+  // mainnet/regtest state files don't collide.
   const workingDir = new Directory(Paths.document, `breezSdkLiquid-${networkTag()}`);
   if (!workingDir.exists) {
     workingDir.create();
