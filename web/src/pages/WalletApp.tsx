@@ -1,21 +1,44 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Payment } from "@breeztech/breez-sdk-spark";
+import {
+  ArrowBigUp,
+  ArrowBigDown,
+  Camera,
+  Lock,
+  // Receipt,
+  // Home,
+  // MapPin,
+  type LucideIcon,
+} from "lucide-react";
 import { useWallet } from "../hooks/useWallet";
+import type { MenuItem } from "../components/HamburgerMenu";
 import BalanceCard from "../components/BalanceCard";
 import PaymentHistory from "../components/PaymentHistory";
+import Title from "../components/Title";
 import SendPage from "./SendPage";
 import ReceivePage from "./ReceivePage";
 import ScanPage from "./ScanPage";
 
 type Page = "main" | "send" | "receive" | "scan";
 
-const ACTIONS: { key: Page; label: string; icon: string }[] = [
-  { key: "send", label: "Send", icon: "↑" },
-  { key: "receive", label: "Receive", icon: "↓" },
-  { key: "scan", label: "Scan", icon: "📷" },
+const ACTIONS: { key: Page; label: string; icon: LucideIcon }[] = [
+  { key: "send", label: "Send", icon: ArrowBigUp },
+  { key: "receive", label: "Receive", icon: ArrowBigDown },
+  { key: "scan", label: "Scan", icon: Camera },
 ];
 
-export default function WalletApp() {
+// const BOTTOM_NAV: { key: MenuItem; label: string; icon: LucideIcon }[] = [
+//   { key: "invest", label: "Taxa", icon: Receipt },
+//   { key: "home", label: "Home", icon: Home },
+//   { key: "partners", label: "Mapa", icon: MapPin },
+// ];
+
+export default function WalletApp({
+  onNavigate,
+}: {
+  onNavigate?: (item: MenuItem) => void;
+}) {
+  void onNavigate; // TODO: wire up once bottom-nav below is re-enabled
   const { sdk, refreshBalance, disconnect, onPaymentSucceeded } = useWallet();
   const [payments, setPayments] = useState<Payment[] | null>(null);
   const [page, setPage] = useState<Page>("main");
@@ -79,9 +102,11 @@ export default function WalletApp() {
 
   return (
     <>
-      <main className="card">
-        <h1>Minha Carteira</h1>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
+      <Title>Minha Carteira</Title>
 
+      <main className="card card-with-title">
         <BalanceCard payments={payments} />
 
         <div className="action-bar">
@@ -95,7 +120,9 @@ export default function WalletApp() {
                 setPage(a.key);
               }}
             >
-              <span className="action-icon">{a.icon}</span>
+              <span className="action-icon-circle">
+                <a.icon className="action-icon" size={22} strokeWidth={2.5} />
+              </span>
               <span className="action-label">{a.label}</span>
             </button>
           ))}
@@ -112,8 +139,24 @@ export default function WalletApp() {
           type="button"
           onClick={disconnect}
         >
-          🔒 lock wallet
+          <Lock size={14} strokeWidth={2.5} /> lock wallet
         </button>
+        {/* 
+        <nav className="bottom-nav">
+          {BOTTOM_NAV.map((item) => (
+            <button
+              key={item.key}
+              className="bottom-nav-btn"
+              type="button"
+              onClick={() => onNavigate?.(item.key)}
+            >
+              <span className="bottom-nav-icon-box">
+                <item.icon className="bottom-nav-icon" size={20} strokeWidth={2.5} />
+              </span>
+              <span className="bottom-nav-label">{item.label}</span>
+            </button>
+          ))}
+        </nav> */}
       </main>
 
       <canvas id="confetti" />

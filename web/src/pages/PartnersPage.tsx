@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import PageHeader from "../components/PageHeader";
+import Title from "../components/Title";
+import BackButton from "../components/BackButton";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
@@ -40,53 +41,57 @@ export default function PartnersPage({ onBack }: { onBack: () => void }) {
   );
 
   return (
-    <main className="card">
-      <PageHeader title="Partners" onBack={onBack} />
+    <>
+      <Title>Partners</Title>
 
-      <section className="receive-section partners-section">
-        {error && <div className="error-banner show">{error}</div>}
+      <main className="card card-with-title">
+        <BackButton onBack={onBack} />
 
-        {!error && !partners && (
-          <p className="history-empty">loading partners…</p>
-        )}
+        <section className="receive-section partners-section">
+          {error && <div className="error-banner show">{error}</div>}
 
-        {partners && (
-          <>
-            <div className="partner-filters">
-              {(["all", "Skins", "Games"] as const).map((f) => (
-                <button
-                  key={f}
-                  className={`partner-filter ${filter === f ? "active" : ""}`}
-                  type="button"
-                  onClick={() => setFilter(f)}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+          {!error && !partners && (
+            <p className="history-empty">loading partners…</p>
+          )}
 
-            <ul className="partner-list">
-              {filtered?.map((p) => (
-                <li
-                  key={p.id}
-                  className="partner-card"
-                  style={{ background: `linear-gradient(135deg, ${p.color}cc, ${p.color}66)` }}
-                >
-                  <span className="partner-icon">{p.icon}</span>
-                  <div className="partner-info">
-                    <span className="partner-name">{p.name}</span>
-                    <span className="partner-desc">{p.description}</span>
-                  </div>
-                  <div className="partner-deal">
-                    <span className="partner-discount">{p.discount}</span>
-                    <span className="partner-category">{p.category}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-    </main>
+          {partners && (
+            <>
+              <div className="partner-filters">
+                {(["all", "Skins", "Games"] as const).map((f) => (
+                  <button
+                    key={f}
+                    className={`partner-filter ${filter === f ? "active" : ""}`}
+                    type="button"
+                    onClick={() => setFilter(f)}
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+
+              <ul className="partner-list">
+                {filtered?.map((p) => (
+                  <li
+                    key={p.id}
+                    className="partner-card"
+                    style={{ background: `linear-gradient(135deg, ${p.color}cc, ${p.color}66)` }}
+                  >
+                    <span className="partner-icon">{p.icon}</span>
+                    <div className="partner-info">
+                      <span className="partner-name">{p.name}</span>
+                      <span className="partner-desc">{p.description}</span>
+                    </div>
+                    <div className="partner-deal">
+                      <span className="partner-discount">{p.discount}</span>
+                      <span className="partner-category">{p.category}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      </main>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Payment } from "@breeztech/breez-sdk-spark";
+import { ArrowBigUp, ArrowBigDown, Sparkle } from "lucide-react";
 
 function formatDate(timestamp: number): string {
   const ms = timestamp > 1e12 ? timestamp : timestamp * 1000;
@@ -29,7 +30,15 @@ function getDescription(p: Payment): string {
 export default function PaymentHistory({ payments }: { payments: Payment[] | null }) {
   return (
     <section className="history-section">
-      <h2 className="history-title">transactions</h2>
+      <div className="history-header">
+        <div className="history-header-left">
+          <Sparkle className="history-header-icon" size={16} strokeWidth={2.5} />
+          <h2 className="history-title">transactions</h2>
+        </div>
+        {payments && payments.length > 0 && (
+          <span className="history-view-all">see all</span>
+        )}
+      </div>
       {!payments || payments.length === 0 ? (
         <p className="history-empty">no transactions yet 💫</p>
       ) : (
@@ -38,22 +47,23 @@ export default function PaymentHistory({ payments }: { payments: Payment[] | nul
             const isReceive = p.paymentType === "receive";
             const amount = Number(p.amount ?? 0);
             const status = p.status;
+            const DirIcon = isReceive ? ArrowBigDown : ArrowBigUp;
             return (
               <li key={p.id} className={`history-item ${status}`}>
-                <span className={`history-dir ${isReceive ? "recv" : "send"}`}>
-                  {isReceive ? "↓" : "↑"}
-                </span>
+                <DirIcon className="history-dir" size={24} strokeWidth={2.5} />
                 <div className="history-info">
+                  <span className="history-type">{isReceive ? "received" : "sent"}</span>
                   <span className="history-desc">{getDescription(p)}</span>
-                  <span className="history-time">{formatDate(p.timestamp)}</span>
                 </div>
                 <div className="history-amount">
                   <span className={`history-value ${isReceive ? "recv" : "send"}`}>
                     {isReceive ? "+" : "−"}
                     {amount} sats
                   </span>
-                  {status !== "completed" && (
+                  {status !== "completed" ? (
                     <span className={`history-status ${status}`}>{status}</span>
+                  ) : (
+                    <span className="history-time">{formatDate(p.timestamp)}</span>
                   )}
                 </div>
               </li>

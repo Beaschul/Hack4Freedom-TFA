@@ -2,7 +2,8 @@ import { useState } from "react";
 import { WalletProvider, useWallet } from "./hooks/useWallet";
 import HamburgerMenu, { type MenuItem } from "./components/HamburgerMenu";
 import ComingSoon from "./components/ComingSoon";
-import PageHeader from "./components/PageHeader";
+import Title from "./components/Title";
+import BackButton from "./components/BackButton";
 import SetupScreen from "./pages/SetupScreen";
 import WalletApp from "./pages/WalletApp";
 import PartnersPage from "./pages/PartnersPage";
@@ -21,7 +22,7 @@ function AppInner() {
     return (
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
-        <WalletApp />
+        <WalletApp onNavigate={setMenu} />
       </>
     );
   }
@@ -68,8 +69,9 @@ function AppInner() {
   return (
     <>
       <HamburgerMenu current={menu} onNavigate={setMenu} />
-      <main className="card">
-        <PageHeader title={item} onBack={() => setMenu("home")} />
+      <Title>{item}</Title>
+      <main className="card card-with-title">
+        <BackButton onBack={() => setMenu("home")} />
         <ComingSoon title={item} icon={icon} />
       </main>
     </>
