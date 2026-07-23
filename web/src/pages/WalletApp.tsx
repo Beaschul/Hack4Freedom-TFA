@@ -2,12 +2,23 @@ import { useCallback, useEffect, useState } from "react";
 import type { Payment } from "@breeztech/breez-sdk-spark";
 import { useWallet } from "../hooks/useWallet";
 import BalanceCard from "../components/BalanceCard";
-import ReceiveInvoice from "../components/ReceiveInvoice";
 import PaymentHistory from "../components/PaymentHistory";
+import SendPage from "./SendPage";
+import ReceivePage from "./ReceivePage";
+import BuyPage from "./BuyPage";
+
+type Page = "main" | "send" | "receive" | "buy";
+
+const ACTIONS: { key: Page; label: string; icon: string }[] = [
+  { key: "send", label: "Send", icon: "↑" },
+  { key: "receive", label: "Receive", icon: "↓" },
+  { key: "buy", label: "Buy", icon: "₿" },
+];
 
 export default function WalletApp() {
   const { sdk, refreshBalance, disconnect, onPaymentSucceeded } = useWallet();
   const [payments, setPayments] = useState<Payment[] | null>(null);
+  const [page, setPage] = useState<Page>("main");
 
   const fetchPayments = useCallback(async () => {
     if (!sdk) return;
@@ -23,7 +34,6 @@ export default function WalletApp() {
     await Promise.all([refreshBalance(), fetchPayments()]);
   }, [refreshBalance, fetchPayments]);
 
-  // Poll every 60s + refresh on window focus.
   useEffect(() => {
     refreshAll();
     const id = setInterval(refreshAll, 60_000);
@@ -39,12 +49,15 @@ export default function WalletApp() {
     return () => window.removeEventListener("focus", onFocus);
   }, [refreshAll]);
 
-  // Refresh instantly when a payment comes in.
   useEffect(() => {
     return onPaymentSucceeded(() => {
       refreshAll();
     });
   }, [onPaymentSucceeded, refreshAll]);
+
+  if (page === "send") return <SendPage onBack={() => setPage("main")} onPaid={refreshAll} />;
+  if (page === "receive") return <ReceivePage onBack={() => setPage("main")} />;
+  if (page === "buy") return <BuyPage onBack={() => setPage("main")} />;
 
   return (
     <>
@@ -53,7 +66,19 @@ export default function WalletApp() {
 
         <BalanceCard payments={payments} />
 
-        <ReceiveInvoice onPaid={refreshAll} />
+        <div className="action-bar">
+          {ACTIONS.map((a) => (
+            <button
+              key={a.key}
+              className="action-btn"
+              type="button"
+              onClick={() => setPage(a.key)}
+            >
+              <span className="action-icon">{a.icon}</span>
+              <span className="action-label">{a.label}</span>
+            </button>
+          ))}
+        </div>
 
         <PaymentHistory payments={payments} />
 
