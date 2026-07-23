@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import Title from "../components/Title";
-import BackButton from "../components/BackButton";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
@@ -15,7 +14,7 @@ interface Partner {
   link: string;
 }
 
-export default function PartnersPage({ onBack }: { onBack: () => void }) {
+export default function PartnersPage(_props: { onBack: () => void }) {
   const [partners, setPartners] = useState<Partner[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "Skins" | "Games">("all");

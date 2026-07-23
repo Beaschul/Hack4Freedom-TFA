@@ -1536,7 +1536,23 @@ button:disabled {
 
 /* ---- invest / price chart ---- */
 
-.invest-section {
+.receive-section.invest-section {
+  margin-top: 18px;
+  padding: 20px 18px;
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+  text-align: left;
+}
+
+.receive-section.buy-section {
+  margin-top: 18px;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  background: transparent;
   text-align: left;
 }
 
@@ -1548,14 +1564,14 @@ button:disabled {
 .invest-title {
   margin: 0;
   font-size: 22px;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .invest-subtitle {
   margin: 2px 0 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .range-tabs {
@@ -1579,7 +1595,7 @@ button:disabled {
 .price-chart-current {
   font-weight: 900;
   font-size: 20px;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .price-chart-change {
@@ -1588,11 +1604,11 @@ button:disabled {
 }
 
 .price-chart-change.up {
-  color: #365b50;
+  color: #65e6b4;
 }
 
 .price-chart-change.down {
-  color: #ff005c;
+  color: #ff709d;
 }
 
 .price-chart {
@@ -1606,7 +1622,7 @@ button:disabled {
   justify-content: space-between;
   font-size: 10px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .price-chart-range {
@@ -1614,9 +1630,9 @@ button:disabled {
   justify-content: space-between;
   font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
   padding: 8px 4px;
-  border-top: 1px solid var(--pink-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   margin-top: 4px;
 }
 
@@ -1624,8 +1640,8 @@ button:disabled {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   text-align: center;
 }
 
@@ -1633,7 +1649,42 @@ button:disabled {
   margin: 0;
   font-weight: 700;
   font-size: 13px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.buy-section .invest-insight {
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+}
+
+.invest-section .history-empty {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.chart-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chart-error button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(138, 109, 26, 0.25);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  color: var(--warn-ink);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chart-error button:hover:not(:disabled) {
+  transform: none;
+  background: rgba(255, 255, 255, 0.35);
 }
 
 /* ---- partners ---- */

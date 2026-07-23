@@ -44,6 +44,7 @@ export default function PriceChart({ data }: PriceChartProps) {
 
   const pctChange = ((lastPrice - data[0].price) / data[0].price) * 100;
   const isUp = pctChange >= 0;
+  const chartColor = isUp ? "#65e6b4" : "#ff709d";
 
   return (
     <div className="price-chart-wrap">
@@ -59,21 +60,21 @@ export default function PriceChart({ data }: PriceChartProps) {
       <svg className="price-chart" viewBox="0 0 100 50" preserveAspectRatio="none">
         <defs>
           <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={isUp ? "#365b50" : "#ff005c"} stopOpacity="0.3" />
-            <stop offset="100%" stopColor={isUp ? "#365b50" : "#ff005c"} stopOpacity="0" />
+            <stop offset="0%" stopColor={chartColor} stopOpacity="0.3" />
+            <stop offset="100%" stopColor={chartColor} stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={areaPath} fill="url(#chart-fill)" />
         <path
           d={path}
           fill="none"
-          stroke={isUp ? "#365b50" : "#ff005c"}
+          stroke={chartColor}
           strokeWidth="1"
           strokeLinejoin="round"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
-        <circle cx={lastX} cy={lastY} r="1.5" fill={isUp ? "#365b50" : "#ff005c"} vectorEffect="non-scaling-stroke" />
+        <circle cx={lastX} cy={lastY} r="1.5" fill={chartColor} vectorEffect="non-scaling-stroke" />
       </svg>
 
       <div className="price-chart-labels">

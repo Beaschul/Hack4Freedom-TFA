@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Title from "../components/Title";
-import BackButton from "../components/BackButton";
 import PriceChart from "../components/PriceChart";
 import { useBtcHistory, RANGES, type Range } from "../hooks/useBtcHistory";
 
@@ -73,14 +72,15 @@ const EXCHANGES: Exchange[] = [
 
 export default function InvestPage({ onBack }: { onBack: () => void }) {
   const [range, setRange] = useState<Range>("180");
-  const { data, error, loading } = useBtcHistory(range);
+  const { data, error, loading, refetch } = useBtcHistory(range);
 
   return (
     <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
       <Title>Invest</Title>
 
-      <main className="card card-with-title">
-        <BackButton onBack={onBack} />
+      <main className="card card-with-title wallet-page-card">
 
         <section className="receive-section invest-section">
           <div className="invest-header">
@@ -102,7 +102,14 @@ export default function InvestPage({ onBack }: { onBack: () => void }) {
           </div>
 
           {loading && !data && <p className="history-empty">loading chart…</p>}
-          {error && <div className="error-banner show">{error}</div>}
+          {error && (
+            <div className="error-banner chart-error show">
+              <span>{error}</span>
+              <button type="button" onClick={refetch} disabled={loading}>
+                tentar novamente
+              </button>
+            </div>
+          )}
           {data && data.length > 0 && <PriceChart data={data} />}
 
           <div className="invest-insight">
@@ -127,12 +134,15 @@ export default function InvestPage({ onBack }: { onBack: () => void }) {
 
           <ul className="partner-list">
             {EXCHANGES.map((ex) => (
-              <li
-                key={ex.name}
-                className="partner-card"
-                style={{ background: `linear-gradient(135deg, ${ex.color}cc, ${ex.color}66)` }}
-              >
-                <span className="partner-icon">{ex.icon}</span>
+              <li key={ex.name} className="partner-card">
+                <span
+                  className="partner-icon"
+                  style={{
+                    background: `linear-gradient(135deg, ${ex.color}, ${ex.color}99)`,
+                  }}
+                >
+                  {ex.icon}
+                </span>
                 <div className="partner-info">
                   <span className="partner-name">
                     {ex.name}
