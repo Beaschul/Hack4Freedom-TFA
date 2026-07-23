@@ -42,10 +42,11 @@ export default function PartnersPage({ onBack }: { onBack: () => void }) {
 
   return (
     <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
       <Title>Partners</Title>
 
-      <main className="card card-with-title">
-        <BackButton onBack={onBack} />
+      <main className="card card-with-title wallet-page-card">
 
         <section className="receive-section partners-section">
           {error && <div className="error-banner show">{error}</div>}
@@ -71,12 +72,15 @@ export default function PartnersPage({ onBack }: { onBack: () => void }) {
 
               <ul className="partner-list">
                 {filtered?.map((p) => (
-                  <li
-                    key={p.id}
-                    className="partner-card"
-                    style={{ background: `linear-gradient(135deg, ${p.color}cc, ${p.color}66)` }}
-                  >
-                    <span className="partner-icon">{p.icon}</span>
+                  <li key={p.id} className="partner-card">
+                    <span
+                      className="partner-icon"
+                      style={{
+                        background: `linear-gradient(135deg, ${p.color}, ${p.color}99)`,
+                      }}
+                    >
+                      {p.icon}
+                    </span>
                     <div className="partner-info">
                       <span className="partner-name">{p.name}</span>
                       <span className="partner-desc">{p.description}</span>

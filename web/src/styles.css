@@ -1638,39 +1638,50 @@ button:disabled {
 
 /* ---- partners ---- */
 
-.partners-section {
+.receive-section.partners-section {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   text-align: left;
+}
+
+.partners-section .history-empty {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .partner-filters {
   display: flex;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .partner-filter {
   flex: 1;
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   font-size: 13px;
   font-weight: 800;
-  background: var(--surface);
-  border: 2px solid var(--pink-line);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--history-white);
   box-shadow: none;
   cursor: pointer;
   text-transform: capitalize;
 }
 
 .partner-filter:hover {
-  transform: none;
-  border-color: var(--pink);
+  transform: translateY(-2px);
+  border-color: var(--history-lilac);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .partner-filter.active {
-  background: linear-gradient(180deg, var(--pink) 0%, var(--pink-deep) 100%);
-  color: #fff;
-  border-color: var(--pink-deep);
+  background: radial-gradient(circle at 0% 0%,
+      #491e5b, #a007f3, #f30767, #f37807, #c33ec6, #38e1ff);
+  color: var(--history-white);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 16px rgba(160, 7, 243, 0.3);
 }
 
 .partner-list {
@@ -1686,15 +1697,19 @@ button:disabled {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 14px;
-  border-radius: 18px;
-  border: 1px solid var(--pink-line);
-  color: var(--ink);
-  transition: transform 0.12s ease;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+  color: var(--history-white);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .partner-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: rgba(244, 156, 255, 0.4);
+  box-shadow: 0 16px 34px rgba(38, 6, 25, 0.3);
 }
 
 .partner-icon {
@@ -1703,8 +1718,9 @@ button:disabled {
   height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 5px 12px rgba(38, 6, 25, 0.3);
 }
 
 .partner-info {
