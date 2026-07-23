@@ -386,10 +386,12 @@ export default function EducationPage({ onBack }: { onBack: () => void }) {
     const current = sections.find((s) => s.id === active)!;
     return (
       <>
+        <div className="wallet-radial-bg" />
+        <div className="wallet-radial-bg-mask" />
         <Title>
           {current.icon} {current.title}
         </Title>
-        <main className="card card-with-title">
+        <main className="card card-with-title wallet-page-card">
           <BackButton onBack={() => setActive(null)} />
           <section className="receive-section edu-section">
             {current.content}
@@ -401,9 +403,10 @@ export default function EducationPage({ onBack }: { onBack: () => void }) {
 
   return (
     <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
       <Title>Education</Title>
-      <main className="card card-with-title">
-        <BackButton onBack={onBack} />
+      <main className="card card-with-title wallet-page-card">
         <div className="edu-list">
           {sections.map((s) => (
             <button

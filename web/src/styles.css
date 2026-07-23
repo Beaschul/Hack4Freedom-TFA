@@ -953,23 +953,24 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  border-radius: 18px;
-  background: var(--bg-soft);
-  border: 2px solid var(--pink-line);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  color: var(--history-white);
+  font-size: 17px;
+  font-weight: 800;
   text-align: left;
   cursor: pointer;
-  box-shadow: none;
-  transition: 0.12s ease;
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .edu-list-btn:hover:not(:disabled) {
-  border-color: var(--pink);
-  background: var(--surface);
-  transform: translateY(-2px);
+  border-color: rgba(244, 156, 255, 0.45);
+  background: linear-gradient(135deg, #8c2554 0%, #5c1639 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(38, 6, 25, 0.3);
 }
 
 .edu-list-btn:active:not(:disabled) {
@@ -977,20 +978,36 @@ button:disabled {
 }
 
 .edu-list-icon {
-  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
   flex-shrink: 0;
+  background: radial-gradient(circle at 0% 0%,
+      #491e5b, #a007f3, #f30767, #f37807, #c33ec6, #38e1ff);
+  box-shadow: 0 5px 12px rgba(160, 7, 243, 0.3);
 }
 
 .edu-list-label {
   flex: 1;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
 }
 
 .edu-list-arrow {
   font-size: 16px;
-  color: var(--muted);
+  color: var(--history-lilac);
 }
 
-.edu-section {
+.receive-section.edu-section {
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
   text-align: left;
 }
 
@@ -1001,14 +1018,14 @@ button:disabled {
 
 .edu-text p {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .edu-text strong {
-  color: var(--pink-deep);
+  color: var(--history-lilac-soft);
 }
 
 .edu-text ul {
@@ -1019,24 +1036,24 @@ button:disabled {
 }
 
 .edu-text li {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .edu-analogy {
   padding: 14px;
   border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .edu-analogy h4 {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--pink-deep);
+  color: var(--history-lilac-soft);
 }
 
 .edu-analogy ul {
@@ -1045,9 +1062,9 @@ button:disabled {
 
 .edu-step-title {
   margin: 8px 0 2px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .edu-grid {
@@ -1059,8 +1076,8 @@ button:disabled {
 .edu-card {
   padding: 14px;
   border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   text-align: center;
   display: grid;
   gap: 4px;
@@ -1072,17 +1089,17 @@ button:disabled {
 
 .edu-card h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .edu-card p {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .edu-compare {
@@ -1094,8 +1111,8 @@ button:disabled {
 .edu-compare-col {
   padding: 14px;
   border-radius: 16px;
-  background: var(--surface);
-  border: 2px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .edu-compare-col.bad {
@@ -1103,21 +1120,21 @@ button:disabled {
 }
 
 .edu-compare-col.good {
-  border-color: rgba(54, 91, 80, 0.3);
+  border-color: rgba(101, 230, 180, 0.45);
 }
 
 .edu-compare-col h4 {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .edu-compare-col p {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .edu-compare-col ul {
@@ -1128,18 +1145,18 @@ button:disabled {
 }
 
 .edu-compare-col li {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--ink);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .edu-books {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0!important;
   display: grid;
-  gap: 10px;
+  gap: 12px!important;
 }
 
 .edu-book {
@@ -1147,8 +1164,8 @@ button:disabled {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .edu-book-icon {
@@ -1158,22 +1175,22 @@ button:disabled {
 
 .edu-book strong {
   display: block;
-  font-size: 14px;
-  color: var(--ink);
+  font-size: 16px;
+  color: var(--history-white);
 }
 
 .edu-book-author {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .edu-book p {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .edu-resources {
@@ -1187,17 +1204,18 @@ button:disabled {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   text-decoration: none;
-  color: var(--ink);
-  font-size: 13px;
+  color: var(--history-white);
+  font-size: 15px;
   font-weight: 700;
   transition: 0.12s ease;
 }
 
 .edu-resource:hover {
-  border-color: var(--pink);
+  border-color: var(--history-lilac);
+  background: rgba(255, 255, 255, 0.14);
   transform: translateY(-1px);
 }
 
@@ -1207,7 +1225,7 @@ button:disabled {
 
 .edu-resource-arrow {
   margin-left: auto;
-  color: var(--muted);
+  color: var(--history-lilac);
 }
 
 /* ---- tamagoxi ---- */
