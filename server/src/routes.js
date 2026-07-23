@@ -5,6 +5,7 @@
 const QRCode = require("qrcode");
 const { decode: decodeBolt11 } = require("light-bolt11-decoder");
 const { isReady, getError, getSdk, isPaymentPaid } = require("./sdk");
+const { handlePartners } = require("./partners");
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -77,6 +78,10 @@ async function handle(method, pathname, query, body) {
 
   if (method === "GET" && pathname === "/api/health") {
     return jsonBody({ ok: true, ready: isReady(), error: getError() ?? null });
+  }
+
+  if (method === "GET" && pathname === "/api/partners") {
+    return handlePartners();
   }
 
   return jsonBody({ error: "not found" }, 404);

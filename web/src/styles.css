@@ -756,6 +756,131 @@ button:disabled {
   letter-spacing: 0.5px;
 }
 
+/* ---- partners ---- */
+
+.partners-section {
+  text-align: left;
+}
+
+.partner-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.partner-filter {
+  flex: 1;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--surface);
+  border: 2px solid var(--pink-line);
+  color: var(--ink);
+  box-shadow: none;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.partner-filter:hover {
+  transform: none;
+  border-color: var(--pink);
+}
+
+.partner-filter.active {
+  background: linear-gradient(180deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: #fff;
+  border-color: var(--pink-deep);
+}
+
+.partner-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.partner-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--pink-line);
+  color: var(--ink);
+  transition: transform 0.12s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+}
+
+.partner-icon {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.partner-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.partner-name {
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+
+.partner-desc {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.partner-deal {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+
+.partner-discount {
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffd166;
+  white-space: nowrap;
+}
+
+.partner-category {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme="light"] .partner-name {
+  color: #fff;
+}
+
+:root[data-theme="light"] .partner-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .partner-category {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 /* ---- coming soon placeholder ---- */
 
 .coming-soon {

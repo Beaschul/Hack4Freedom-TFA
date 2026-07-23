@@ -5,6 +5,7 @@ import ComingSoon from "./components/ComingSoon";
 import PageHeader from "./components/PageHeader";
 import SetupScreen from "./pages/SetupScreen";
 import WalletApp from "./pages/WalletApp";
+import PartnersPage from "./pages/PartnersPage";
 import "./styles.css";
 
 function AppInner() {
@@ -18,6 +19,15 @@ function AppInner() {
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
         <WalletApp />
+      </>
+    );
+  }
+
+  if (menu === "partners") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <PartnersPage onBack={() => setMenu("home")} />
       </>
     );
   }
