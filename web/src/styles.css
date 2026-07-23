@@ -756,6 +756,108 @@ button:disabled {
   letter-spacing: 0.5px;
 }
 
+/* ---- invest / price chart ---- */
+
+.invest-section {
+  text-align: left;
+}
+
+.invest-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.invest-title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.invest-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.range-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.price-chart-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.price-chart-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.price-chart-current {
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.price-chart-change {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.price-chart-change.up {
+  color: #365b50;
+}
+
+.price-chart-change.down {
+  color: #ff005c;
+}
+
+.price-chart {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+
+.price-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.price-chart-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 8px 4px;
+  border-top: 1px solid var(--pink-line);
+  margin-top: 4px;
+}
+
+.invest-insight {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--pink-line);
+  text-align: center;
+}
+
+.invest-insight p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* ---- partners ---- */
 
 .partners-section {
@@ -867,6 +969,35 @@ button:disabled {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: rgba(255, 255, 255, 0.6);
+}
+
+.lightning-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 209, 102, 0.25);
+  color: #ffd166;
+  vertical-align: middle;
+}
+
+.partner-link {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.12s ease;
+}
+
+.partner-link:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 :root[data-theme="light"] .partner-name {

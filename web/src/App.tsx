@@ -6,6 +6,7 @@ import PageHeader from "./components/PageHeader";
 import SetupScreen from "./pages/SetupScreen";
 import WalletApp from "./pages/WalletApp";
 import PartnersPage from "./pages/PartnersPage";
+import InvestPage from "./pages/InvestPage";
 import "./styles.css";
 
 function AppInner() {
@@ -28,6 +29,15 @@ function AppInner() {
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
         <PartnersPage onBack={() => setMenu("home")} />
+      </>
+    );
+  }
+
+  if (menu === "invest") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <InvestPage onBack={() => setMenu("home")} />
       </>
     );
   }
