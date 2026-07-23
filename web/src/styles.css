@@ -105,6 +105,8 @@ body {
 .card {
   position: relative;
   width: 100vw;
+  max-width: 600px;
+  margin: 0 auto;
   z-index: 1;
   border-radius: 32px;
   padding: 28px clamp(20px, 5vw, 36px) 32px;

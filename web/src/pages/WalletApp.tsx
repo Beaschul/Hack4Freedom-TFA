@@ -105,7 +105,6 @@ export default function WalletApp({
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
       <Title>Minha Carteira</Title>
-
       <main className="card card-with-title">
         <BalanceCard payments={payments} />
 
@@ -141,24 +140,7 @@ export default function WalletApp({
         >
           <Lock size={14} strokeWidth={2.5} /> lock wallet
         </button>
-        {/* 
-        <nav className="bottom-nav">
-          {BOTTOM_NAV.map((item) => (
-            <button
-              key={item.key}
-              className="bottom-nav-btn"
-              type="button"
-              onClick={() => onNavigate?.(item.key)}
-            >
-              <span className="bottom-nav-icon-box">
-                <item.icon className="bottom-nav-icon" size={20} strokeWidth={2.5} />
-              </span>
-              <span className="bottom-nav-label">{item.label}</span>
-            </button>
-          ))}
-        </nav> */}
       </main>
-
       <canvas id="confetti" />
     </>
   );

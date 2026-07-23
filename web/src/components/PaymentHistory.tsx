@@ -29,15 +29,12 @@ function getDescription(p: Payment): string {
 
 export default function PaymentHistory({ payments }: { payments: Payment[] | null }) {
   return (
-    <section className="history-section">
+    <section className="history-section" style={{ marginTop: "60px" }}>
       <div className="history-header">
         <div className="history-header-left">
           <Sparkle className="history-header-icon" size={16} strokeWidth={2.5} />
           <h2 className="history-title">transactions</h2>
         </div>
-        {payments && payments.length > 0 && (
-          <span className="history-view-all">see all</span>
-        )}
       </div>
       {!payments || payments.length === 0 ? (
         <p className="history-empty">no transactions yet 💫</p>
