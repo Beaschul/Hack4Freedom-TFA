@@ -138,9 +138,9 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
   }
 
   return (
-    <section className="receive-section">
+    <section className="receive-section receive-payment-section">
       <form onSubmit={handleSubmit}>
-        <div>
+        <div className="field">
           <label htmlFor="amount">amount (sats)</label>
           <input
             id="amount"
@@ -152,7 +152,7 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
             onChange={(e) => setAmount(Number(e.target.value))}
           />
         </div>
-        <button type="submit" disabled={busy}>
+        <button className="invoice-btn" type="submit" disabled={busy}>
           make an invoice 🧾💕
         </button>
       </form>

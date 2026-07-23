@@ -16,7 +16,7 @@ export default function SendPage({
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
       <Title>Send</Title>
-      <main className="card card-with-title send-page-card">
+      <main className="card card-with-title wallet-page-card">
         <BackButton onBack={onBack} />
         <ReceiveInvoice onPaid={onPaid} initialAddress={initialAddress} />
       </main>

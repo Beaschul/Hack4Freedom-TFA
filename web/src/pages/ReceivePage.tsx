@@ -5,8 +5,10 @@ import ReceivePayment from "../components/ReceivePayment";
 export default function ReceivePage({ onBack, onPaid }: { onBack: () => void; onPaid: () => void }) {
   return (
     <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
       <Title>Receive</Title>
-      <main className="card card-with-title">
+      <main className="card card-with-title wallet-page-card">
         <BackButton onBack={onBack} />
         <ReceivePayment onPaid={onPaid} />
       </main>

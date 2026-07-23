@@ -1901,16 +1901,16 @@ button:disabled {
 
 /* ---- send form ---- */
 
-.send-page-card {
+.wallet-page-card {
   min-height: 100vh;
 }
 
-.send-page-card .back-btn {
+.wallet-page-card .back-btn {
   border-color: rgba(243, 52, 96, 0.55);
   color: var(--history-pink);
 }
 
-.send-page-card .back-btn:hover:not(:disabled) {
+.wallet-page-card .back-btn:hover:not(:disabled) {
   background: rgba(243, 52, 96, 0.1);
 }
 
@@ -2084,6 +2084,92 @@ button:disabled {
 .send-btn:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #c00347;
+}
+
+/* ---- receive payment form ---- */
+
+.receive-payment-section {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.receive-payment-section form {
+  gap: 16px;
+}
+
+.receive-payment-section .field {
+  gap: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+}
+
+.receive-payment-section .field label {
+  color: var(--history-lilac-soft);
+}
+
+.receive-payment-section .field input {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--history-white);
+  text-align: left;
+}
+
+.receive-payment-section .field input:focus {
+  border-color: var(--history-lilac);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.receive-payment-section .invoice-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: radial-gradient(circle at 0% 0%,
+      #491e5b, #a007f3, #f30767, #f37807, #c33ec6, #38e1ff);
+  box-shadow: 0 8px 22px rgba(160, 7, 243, 0.38);
+  letter-spacing: 0.06em;
+}
+
+.receive-payment-section .qr-zone,
+.receive-payment-section .success {
+  margin-top: 20px;
+  padding: 20px 16px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+}
+
+.receive-payment-section .qr-frame {
+  border-color: rgba(244, 156, 255, 0.8);
+  box-shadow: 0 8px 20px rgba(160, 7, 243, 0.3);
+  transform: none;
+}
+
+.receive-payment-section .waiting,
+.receive-payment-section .success h2 {
+  color: var(--history-white);
+}
+
+.receive-payment-section .success p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.receive-payment-section .copy-link {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--history-white);
+}
+
+.receive-payment-section .copy-link:hover:not(:disabled) {
+  border-color: var(--history-lilac);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.receive-payment-section .again {
+  background: radial-gradient(circle at 0% 0%,
+      #491e5b, #a007f3, #f30767, #f37807, #c33ec6, #38e1ff);
+  box-shadow: 0 6px 18px rgba(160, 7, 243, 0.35);
 }
 
 /* ---- scan page ---- */
