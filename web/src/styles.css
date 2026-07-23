@@ -116,7 +116,7 @@ body {
 
 .card-with-title {
   width: 100%;
-  padding-top: 64px;
+  padding-top: 104px;
 }
 
 h1 {
@@ -582,15 +582,21 @@ button:disabled {
 
 .app-title-bar {
   position: fixed;
-  top: 20px;
+  top: 0;
   left: 0;
   right: 0;
-  height: 48px;
+  height: 88px;
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(31, 6, 29, 0.96) 0%, rgba(58, 11, 43, 0.9) 100%);
+  border-bottom: 1px solid rgba(244, 156, 255, 0.24);
+  box-shadow: 0 10px 30px rgba(18, 2, 14, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .app-title {
@@ -599,7 +605,8 @@ button:disabled {
   font-size: clamp(16px, 4.5vw, 20px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--history-white);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

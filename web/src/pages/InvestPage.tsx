@@ -70,7 +70,7 @@ const EXCHANGES: Exchange[] = [
   },
 ];
 
-export default function InvestPage({ onBack }: { onBack: () => void }) {
+export default function InvestPage(_props: { onBack: () => void }) {
   const [range, setRange] = useState<Range>("180");
   const { data, error, loading, refetch } = useBtcHistory(range);
 
