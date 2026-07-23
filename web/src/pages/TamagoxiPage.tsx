@@ -1,28 +1,38 @@
 import { useState } from "react";
 import Title from "../components/Title";
-import BackButton from "../components/BackButton";
 import Quiz from "../components/Quiz";
 import { useTamagoxi } from "../hooks/useTamagoxi";
+import standingPet from "../assets/tamagoxi-standing.png";
+import walkingPet from "../assets/tamagoxi-walking.png";
+import sleepingPet from "../assets/tamagoxi-sleeping.png";
 
-export default function TamagoxiPage({ onBack }: { onBack: () => void }) {
-  const { pet, stageName, emoji, xpNeeded, xpPct, justGained, gainXp } = useTamagoxi();
+export default function TamagoxiPage(_props: { onBack: () => void }) {
+  const { pet, stageName, xpNeeded, xpPct, justGained, gainXp } = useTamagoxi();
   const [tab, setTab] = useState<"pet" | "quiz" | "partners">("pet");
 
   const moodEmoji =
     pet.mood === "sleeping" ? "💤" : pet.mood === "happy" ? "✨" : "😐";
+  const petImage =
+    pet.mood === "sleeping"
+      ? sleepingPet
+      : pet.mood === "happy"
+        ? walkingPet
+        : standingPet;
 
   return (
     <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
       <Title>Tamagoxi</Title>
 
-      <main className="card card-with-title">
-        <BackButton onBack={onBack} />
-
+      <main className="card card-with-title wallet-page-card">
         <section className="receive-section tamagoxi-section">
           <div className="pet-display">
-            <span className={`pet-emoji ${pet.mood}`}>
-              {emoji}
-            </span>
+            <img
+              className={`pet-sprite ${pet.mood}`}
+              src={petImage}
+              alt={`${pet.name}, seu tamagoxi ${stageName}`}
+            />
             <span className="pet-mood-emoji">{moodEmoji}</span>
             {justGained !== null && (
               <span className="xp-popup">+{justGained} XP</span>

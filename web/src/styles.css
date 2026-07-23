@@ -1212,31 +1212,38 @@ button:disabled {
 
 /* ---- tamagoxi ---- */
 
-.tamagoxi-section {
+.receive-section.tamagoxi-section {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   text-align: center;
 }
 
 .pet-display {
   position: relative;
-  width: 140px;
-  height: 140px;
-  margin: 8px auto 12px;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  border: 3px solid var(--pink-line);
+  width: min(300px, 82vw);
+  height: 230px;
+  margin: 0 auto 4px;
   display: grid;
   place-items: center;
   overflow: visible;
 }
 
-.pet-emoji {
-  font-size: 64px;
+.pet-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 12px 18px rgba(18, 2, 14, 0.5))
+    drop-shadow(0 0 18px rgba(244, 156, 255, 0.22));
   animation: pet-bounce 2s ease-in-out infinite;
 }
 
-.pet-emoji.sleeping {
+.pet-sprite.sleeping {
   animation: none;
-  opacity: 0.7;
+  opacity: 0.88;
 }
 
 @keyframes pet-bounce {
@@ -1253,9 +1260,10 @@ button:disabled {
 
 .pet-mood-emoji {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  font-size: 22px;
+  top: 20px;
+  right: 16px;
+  font-size: 26px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
 }
 
 .xp-popup {
@@ -1265,10 +1273,11 @@ button:disabled {
   transform: translateX(-50%);
   font-weight: 900;
   font-size: 16px;
-  color: #365b50;
-  background: rgba(54, 91, 80, 0.15);
-  padding: 2px 10px;
+  color: var(--history-white);
+  background: linear-gradient(135deg, #a007f3, #f30767);
+  padding: 5px 12px;
   border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(160, 7, 243, 0.35);
   animation: xp-rise 1.5s ease-out forwards;
   white-space: nowrap;
 }
@@ -1297,14 +1306,16 @@ button:disabled {
 
 .pet-name {
   font-weight: 900;
-  font-size: 20px;
-  color: var(--ink);
+  font-size: 24px;
+  color: var(--history-white);
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
 }
 
 .pet-stage {
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .xp-bar-wrap {
@@ -1312,15 +1323,15 @@ button:disabled {
   width: 100%;
   height: 24px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--pink-line);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   overflow: hidden;
   margin-bottom: 16px;
 }
 
 .xp-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--pink) 0%, var(--pink-deep) 100%);
+  background: linear-gradient(90deg, #a007f3 0%, #f30767 55%, #f37807 100%);
   border-radius: 999px;
   transition: width 0.4s ease;
 }
@@ -1332,8 +1343,8 @@ button:disabled {
   transform: translate(-50%, -50%);
   font-size: 11px;
   font-weight: 800;
-  color: var(--ink);
-  text-shadow: 0 0 4px var(--surface);
+  color: var(--history-white);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
 }
 
 .pet-actions {
@@ -1354,10 +1365,11 @@ button:disabled {
 }
 
 .pet-stat {
-  padding: 10px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--pink-line);
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  box-shadow: 0 10px 24px rgba(38, 6, 25, 0.2);
   display: grid;
   gap: 2px;
 }
@@ -1367,23 +1379,62 @@ button:disabled {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .stat-value {
   font-weight: 900;
   font-size: 16px;
-  color: var(--ink);
+  color: var(--history-white);
 }
 
 .pet-tip {
   grid-column: 1 / -1;
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
   margin: 8px 0 0;
   text-align: center;
   line-height: 1.5;
+}
+
+.tamagoxi-section .quiz-wrap,
+.tamagoxi-section .pet-partners {
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7a2049 0%, #4d1230 100%);
+  border: 1px solid rgba(244, 156, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(38, 6, 25, 0.2);
+}
+
+.tamagoxi-section .quiz-intro,
+.tamagoxi-section .quiz-progress {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tamagoxi-section .quiz-question,
+.tamagoxi-section .quiz-score {
+  color: var(--history-white);
+}
+
+.tamagoxi-section .quiz-option {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--history-white);
+}
+
+.tamagoxi-section .quiz-option:hover:not(:disabled) {
+  border-color: var(--history-lilac);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tamagoxi-section .quiz-explain {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tamagoxi-section .quiz-explain p {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---- quiz ---- */
