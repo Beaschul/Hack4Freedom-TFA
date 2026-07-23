@@ -1,11 +1,11 @@
 import PageHeader from "../components/PageHeader";
-import ComingSoon from "../components/ComingSoon";
+import ReceivePayment from "../components/ReceivePayment";
 
-export default function ReceivePage({ onBack }: { onBack: () => void }) {
+export default function ReceivePage({ onBack, onPaid }: { onBack: () => void; onPaid: () => void }) {
   return (
     <main className="card">
       <PageHeader title="Receive" onBack={onBack} />
-      <ComingSoon title="Receive" icon="↓" />
+      <ReceivePayment onPaid={onPaid} />
     </main>
   );
 }

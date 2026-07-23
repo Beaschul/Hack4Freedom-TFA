@@ -1,189 +1,188 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { decode as decodeBolt11 } from "light-bolt11-decoder";
-import QRCode from "qrcode";
+import { useCallback, useRef, useState } from "react";
 import { useWallet } from "../hooks/useWallet";
+import { useBtcPrice } from "../hooks/useBtcPrice";
 import { confetti } from "../lib/confetti";
 
-interface ActiveInvoice {
-  invoice: string;
-  hash: string | null;
-  feeSats: number;
-  qr: string;
-  amountSats: number;
-}
+const SATS_PER_BTC = 100_000_000;
 
-function paymentHashOf(bolt11: string): string | null {
-  try {
-    const decoded = decodeBolt11(bolt11);
-    return (
-      decoded.sections
-        .find((s) => s.name === "payment_hash")
-        ?.value?.toLowerCase() ?? null
-    );
-  } catch {
-    return null;
-  }
+function formatBrl(value: number): string {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 export default function ReceiveInvoice({ onPaid }: { onPaid?: () => void }) {
-  const { sdk, onPaymentSucceeded } = useWallet();
-  const [amount, setAmount] = useState(21);
+  const { sdk, balanceSats } = useWallet();
+  const { btcBrl } = useBtcPrice();
+  const [address, setAddress] = useState("");
+  const [amount, setAmount] = useState<number | "">("");
   const [busy, setBusy] = useState(false);
-  const [invoice, setInvoice] = useState<ActiveInvoice | null>(null);
-  const [paid, setPaid] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [fieldError, setFieldError] = useState<"address" | "amount" | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
-  const activeHash = useRef<string | null>(null);
-  activeHash.current = invoice?.hash ?? null;
+  const addressRef = useRef<HTMLInputElement>(null);
+  const amountRef = useRef<HTMLInputElement>(null);
 
-  // Real-time: SDK fires paymentSucceeded → callback checks if it's our invoice.
-  useEffect(() => {
-    return onPaymentSucceeded((hash) => {
-      if (activeHash.current && hash === activeHash.current) {
-        setPaid(true);
-        confetti();
-        onPaid?.();
-      }
-    });
-  }, [onPaymentSucceeded, onPaid]);
+  const amountNum = typeof amount === "number" ? amount : 0;
+  const brlTotal = btcBrl ? (amountNum / SATS_PER_BTC) * btcBrl : null;
 
-  // Fallback: poll listPayments every 3s in case an event is missed.
-  useEffect(() => {
-    if (!invoice || paid || !invoice.hash || !sdk) return;
-    let active = true;
+  const handleMax = useCallback(() => {
+    setAmount(balanceSats);
+    setFieldError(null);
+  }, [balanceSats]);
 
-    const poll = async () => {
-      try {
-        const res = await sdk.listPayments({
-          statusFilter: ["completed"],
-          limit: 50,
-        });
-        if (!active) return;
-        const match = (res.payments || []).some((p) => {
-          const d = p.details;
-          if (!d || (d.type !== "lightning" && d.type !== "spark")) return false;
-          return (
-            d.htlcDetails?.paymentHash?.toLowerCase() === invoice.hash!.toLowerCase()
-          );
-        });
-        if (match) {
-          setPaid(true);
-          confetti();
-          onPaid?.();
-        }
-      } catch {
-        /* transient */
-      }
-    };
-
-    const id = setInterval(poll, 3000);
-    return () => {
-      active = false;
-      clearInterval(id);
-    };
-  }, [invoice, paid, sdk, onPaid]);
+  const validateAndFocus = useCallback((): boolean => {
+    if (!address.trim()) {
+      setFieldError("address");
+      setError("please enter a lightning address or invoice");
+      addressRef.current?.focus();
+      return false;
+    }
+    if (!amountNum || amountNum <= 0) {
+      setFieldError("amount");
+      setError("please enter an amount greater than 0");
+      amountRef.current?.focus();
+      return false;
+    }
+    if (amountNum > balanceSats) {
+      setFieldError("amount");
+      setError("amount exceeds your balance");
+      amountRef.current?.focus();
+      return false;
+    }
+    setFieldError(null);
+    setError(null);
+    return true;
+  }, [address, amountNum, balanceSats]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
       if (!sdk) return;
+      if (!validateAndFocus()) return;
       setBusy(true);
       setError(null);
-      setPaid(false);
+      setSuccess(null);
       try {
-        const response = await sdk.receivePayment({
-          paymentMethod: {
-            type: "bolt11Invoice",
-            description: "spark boilerplate invoice",
-            amountSats: amount,
-            expirySecs: 3600,
-            paymentHash: undefined,
-          },
-        });
-        const invoiceStr = response.paymentRequest;
-        const hash = paymentHashOf(invoiceStr);
-        const qr = await QRCode.toDataURL(
-          `lightning:${invoiceStr.toUpperCase()}`,
-          {
-            errorCorrectionLevel: "M",
-            margin: 2,
-            scale: 6,
-          },
-        );
-        setInvoice({
-          invoice: invoiceStr,
-          hash,
-          feeSats: Number(response.fee ?? 0),
-          qr,
-          amountSats: amount,
-        });
+        const parsed = await sdk.parse(address.trim());
+
+        let payment;
+        if (parsed.type === "lightningAddress") {
+          const prepare = await sdk.prepareLnurlPay({
+            amount: BigInt(amountNum),
+            payRequest: parsed.payRequest,
+          });
+          const lnurlRes = await sdk.lnurlPay({ prepareResponse: prepare });
+          payment = lnurlRes.payment;
+        } else if (parsed.type === "lnurlPay") {
+          const prepare = await sdk.prepareLnurlPay({
+            amount: BigInt(amountNum),
+            payRequest: parsed,
+          });
+          const lnurlRes = await sdk.lnurlPay({ prepareResponse: prepare });
+          payment = lnurlRes.payment;
+        } else if (parsed.type === "bolt11Invoice") {
+          const prepare = await sdk.prepareSendPayment({
+            paymentRequest: { type: "input", input: address.trim() },
+            amount: BigInt(amountNum),
+          });
+          const sendRes = await sdk.sendPayment({ prepareResponse: prepare });
+          payment = sendRes.payment;
+        } else {
+          setFieldError("address");
+          setError(`unsupported address type: ${parsed.type}`);
+          addressRef.current?.focus();
+          return;
+        }
+
+        void payment;
+        confetti();
+        setSuccess(`Sent ${amountNum} sats!`);
+        onPaid?.();
+        setAddress("");
+        setAmount("");
       } catch (err) {
-        setError(String(err instanceof Error ? err.message : err));
+        const msg = String(err instanceof Error ? err.message : err);
+        setError(msg);
+        setFieldError("address");
+        addressRef.current?.focus();
       } finally {
         setBusy(false);
       }
     },
-    [sdk, amount],
+    [sdk, address, amountNum, validateAndFocus, onPaid],
   );
-
-  async function handleCopy() {
-    if (!invoice) return;
-    await navigator.clipboard.writeText(invoice.invoice);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
-
-  function handleAgain() {
-    setInvoice(null);
-    setPaid(false);
-  }
 
   return (
     <section className="receive-section">
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="amount">amount (sats)</label>
+      <form onSubmit={handleSubmit} className="send-form">
+        <div className={`field ${fieldError === "address" ? "field-error" : ""}`}>
+          <label htmlFor="address">lightning address</label>
           <input
-            id="amount"
-            type="number"
-            min={1}
-            step={1}
-            value={amount}
-            required
-            onChange={(e) => setAmount(Number(e.target.value))}
+            ref={addressRef}
+            id="address"
+            type="text"
+            value={address}
+            placeholder="user@domain.com or bolt11 invoice"
+            autoFocus
+            spellCheck={false}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              if (fieldError === "address") setFieldError(null);
+              if (error) setError(null);
+            }}
           />
         </div>
-        <button type="submit" disabled={busy}>
-          make an invoice 🧾💕
+
+        <div className={`field ${fieldError === "amount" ? "field-error" : ""}`}>
+          <label htmlFor="send-amount">amount (sats)</label>
+          <div className="amount-row">
+            <input
+              ref={amountRef}
+              id="send-amount"
+              type="number"
+              min={1}
+              step={1}
+              value={amount}
+              onChange={(e) => {
+                setAmount(e.target.value === "" ? "" : Number(e.target.value));
+                if (fieldError === "amount") setFieldError(null);
+                if (error) setError(null);
+              }}
+            />
+            <button type="button" className="max-btn" onClick={handleMax}>
+              max
+            </button>
+          </div>
+        </div>
+
+        <div className="send-total">
+          <div className="total-row">
+            <span className="total-label">total</span>
+            <span className="total-value">{amountNum.toLocaleString()} sats</span>
+          </div>
+          {brlTotal !== null && (
+            <div className="total-row">
+              <span className="total-label"></span>
+              <span className="total-fiat">{formatBrl(brlTotal)}</span>
+            </div>
+          )}
+        </div>
+
+        <button type="submit" className="send-btn">
+          {busy ? "sending…" : "send"}
         </button>
       </form>
 
       {error && <div className="error-banner show">{error}</div>}
-
-      {invoice && !paid && (
-        <div className="qr-zone show">
-          <div className="qr-frame">
-            <img src={invoice.qr} alt="Lightning invoice QR code" />
-          </div>
-          <p className="waiting">
-            waiting for payment
-            <span className="dots" />
-          </p>
-          <button className="copy-link" type="button" onClick={handleCopy}>
-            {copied ? "copied! ✓" : "copy invoice"}
-          </button>
-        </div>
-      )}
-
-      {paid && invoice && (
+      {success && (
         <div className="success show">
-          <img src="/cat.png" alt="The 1-sat cat celebrates your payment" />
-          <h2>payment received!! 🎉</h2>
-          <p>{invoice.amountSats} sats are in the wallet, nya~</p>
-          <button className="again" type="button" onClick={handleAgain}>
-            make another 💕
-          </button>
+          <h2>payment sent!! 🎉</h2>
+          <p>{success}</p>
         </div>
       )}
     </section>

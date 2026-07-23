@@ -56,7 +56,7 @@ export default function WalletApp() {
   }, [onPaymentSucceeded, refreshAll]);
 
   if (page === "send") return <SendPage onBack={() => setPage("main")} onPaid={refreshAll} />;
-  if (page === "receive") return <ReceivePage onBack={() => setPage("main")} />;
+  if (page === "receive") return <ReceivePage onBack={() => setPage("main")} onPaid={refreshAll} />;
   if (page === "buy") return <BuyPage onBack={() => setPage("main")} />;
 
   return (
