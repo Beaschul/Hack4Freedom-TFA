@@ -152,7 +152,7 @@ export default function ReceiveInvoice({
   );
 
   return (
-    <section className="receive-section">
+    <section className="receive-section send-section">
       <form onSubmit={handleSubmit} className="send-form">
         <div className={`field ${fieldError === "address" ? "field-error" : ""}`}>
           <label htmlFor="address">lightning address</label>
