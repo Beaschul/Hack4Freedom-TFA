@@ -5,9 +5,9 @@
   --pink: #ff8fc0;
   --pink-deep: #f25d9c;
   --pink-line: #ffb6d5;
-  --ink: #7a3b58;
-  --muted: #b4718f;
-  --muted-soft: #c98aa9;
+  --ink: #3b3b3b;
+  --muted: rgba(59, 59, 59, 0.7);
+  --muted-soft: rgba(59, 59, 59, 0.5);
   --surface: #fff;
   --gold: #ffd166;
   --btn-shadow: #d34787;
@@ -24,9 +24,9 @@
   --pink: #ff8fc0;
   --pink-deep: #ff7eb0;
   --pink-line: #4a2a3e;
-  --ink: #f0d8e8;
-  --muted: #c4a0b8;
-  --muted-soft: #9a7b8f;
+  --ink: #fff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --muted-soft: rgba(255, 255, 255, 0.5);
   --surface: #261b32;
   --gold: #ffd166;
   --btn-shadow: #8a2a5a;
@@ -108,7 +108,7 @@ h1 {
   margin: 0;
   font-size: clamp(26px, 6vw, 34px);
   letter-spacing: -0.03em;
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 .subtitle {
@@ -147,7 +147,7 @@ h1 {
 }
 
 .balance span {
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 form {
@@ -238,7 +238,7 @@ button:disabled {
 .waiting {
   margin: 14px 0 0;
   font-weight: 800;
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 .waiting .dots::after {
@@ -266,7 +266,7 @@ button:disabled {
   display: inline-block;
   background: none;
   border: 2px solid var(--pink-line);
-  color: var(--pink-deep);
+  color: var(--ink);
   box-shadow: none;
   padding: 8px 16px;
   font-size: 13px;
@@ -297,7 +297,7 @@ button:disabled {
 
 .success h2 {
   margin: 14px 0 4px;
-  color: var(--pink-deep);
+  color: var(--ink);
   font-size: 28px;
 }
 
@@ -330,7 +330,7 @@ button:disabled {
 }
 
 .footer-note code {
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 #confetti {
@@ -351,7 +351,7 @@ button:disabled {
 .secondary {
   background: none;
   border: 2px solid var(--pink-line);
-  color: var(--pink-deep);
+  color: var(--ink);
   box-shadow: none;
   padding: 12px;
   font-size: 15px;
@@ -444,7 +444,7 @@ button:disabled {
   background: var(--surface);
   border: 2px solid var(--pink-line);
   box-shadow: 0 4px 0 var(--pink-line);
-  color: var(--pink-deep);
+  color: var(--ink);
   font-size: 22px;
   padding: 0;
   display: grid;
@@ -475,7 +475,7 @@ button:disabled {
 .back-btn {
   background: none;
   border: 2px solid var(--pink-line);
-  color: var(--pink-deep);
+  color: var(--ink);
   box-shadow: none;
   padding: 8px 14px;
   font-size: 13px;
@@ -493,7 +493,7 @@ button:disabled {
   margin: 0;
   font-size: clamp(22px, 5vw, 28px);
   letter-spacing: -0.03em;
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 /* ---- action bar (send / receive / buy) ---- */
@@ -516,7 +516,7 @@ button:disabled {
   border-radius: 18px;
   background: var(--bg-soft);
   border: 2px solid var(--pink-line);
-  color: var(--pink-deep);
+  color: var(--ink);
   box-shadow: none;
 }
 
@@ -560,7 +560,7 @@ button:disabled {
 .coming-soon-title {
   margin: 0 0 4px;
   font-size: 20px;
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 .coming-soon-text {
@@ -598,7 +598,7 @@ button:disabled {
 .balance-value {
   font-weight: 900;
   font-size: 28px;
-  color: var(--pink-deep);
+  color: var(--ink);
   line-height: 1;
 }
 
@@ -697,7 +697,7 @@ button:disabled {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 16px;
-  background: var(--bg-soft);
+  background: linear-gradient(90deg, rgba(255, 87, 87, 0.3), rgba(140, 82, 255, 0.3));
   border: 1px solid var(--pink-line);
   text-align: left;
 }
@@ -714,12 +714,12 @@ button:disabled {
 
 .history-dir.recv {
   background: rgba(54, 91, 80, 0.18);
-  color: #365b50;
+  color: var(--ink);
 }
 
 .history-dir.send {
   background: rgba(242, 93, 156, 0.18);
-  color: var(--pink-deep);
+  color: var(--ink);
 }
 
 .history-info {
@@ -756,11 +756,11 @@ button:disabled {
 }
 
 .history-value.recv {
-  color: #365b50;
+  color: #96144b;
 }
 
 .history-value.send {
-  color: var(--pink-deep);
+  color: #752f92;
 }
 
 .history-status {
@@ -775,15 +775,24 @@ button:disabled {
 }
 
 .history-status.failed {
-  color: #d34787;
+  color: var(--ink);
+  opacity: 0.7;
 }
 
 /* dark theme tweaks for direction colors */
+:root[data-theme="dark"] .history-item {
+  background: linear-gradient(90deg, rgba(243, 52, 96, 0.3), rgba(140, 82, 255, 0.3));
+}
+
 :root[data-theme="dark"] .history-dir.recv {
-  background: rgba(54, 91, 80, 0.35);
-  color: #6fb89e;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
 }
 
 :root[data-theme="dark"] .history-value.recv {
-  color: #6fb89e;
+  color: #ffd5d5;
+}
+
+:root[data-theme="dark"] .history-value.send {
+  color: #d177be;
 }
