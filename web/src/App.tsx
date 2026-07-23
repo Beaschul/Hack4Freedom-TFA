@@ -7,6 +7,7 @@ import SetupScreen from "./pages/SetupScreen";
 import WalletApp from "./pages/WalletApp";
 import PartnersPage from "./pages/PartnersPage";
 import InvestPage from "./pages/InvestPage";
+import TamagoxiPage from "./pages/TamagoxiPage";
 import "./styles.css";
 
 function AppInner() {
@@ -38,6 +39,15 @@ function AppInner() {
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
         <InvestPage onBack={() => setMenu("home")} />
+      </>
+    );
+  }
+
+  if (menu === "tamagoxi") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <TamagoxiPage onBack={() => setMenu("home")} />
       </>
     );
   }
