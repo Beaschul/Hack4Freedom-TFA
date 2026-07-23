@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import PageHeader from "../components/PageHeader";
+import Title from "../components/Title";
+import BackButton from "../components/BackButton";
 
 export default function ScanPage({
   onBack,
@@ -98,24 +99,27 @@ export default function ScanPage({
   }, [onScan, stopCamera]);
 
   return (
-    <main className="card">
-      <PageHeader title="Scan" onBack={onBack} />
-      <section className="receive-section scan-section">
-        {error ? (
-          <div className="error-banner show">{error}</div>
-        ) : (
-          <>
-            <div className="scan-viewfinder">
-              <video ref={videoRef} playsInline muted className="scan-video" />
-              <div className="scan-overlay" />
-            </div>
-            <p className="scan-hint">
-              {ready ? "point at a QR code…" : "starting camera…"}
-            </p>
-          </>
-        )}
-      </section>
-      <canvas ref={canvasRef} style={{ display: "none" }} />
-    </main>
+    <>
+      <Title>Scan</Title>
+      <main className="card card-with-title">
+        <BackButton onBack={onBack} />
+        <section className="receive-section scan-section">
+          {error ? (
+            <div className="error-banner show">{error}</div>
+          ) : (
+            <>
+              <div className="scan-viewfinder">
+                <video ref={videoRef} playsInline muted className="scan-video" />
+                <div className="scan-overlay" />
+              </div>
+              <p className="scan-hint">
+                {ready ? "point at a QR code…" : "starting camera…"}
+              </p>
+            </>
+          )}
+        </section>
+        <canvas ref={canvasRef} style={{ display: "none" }} />
+      </main>
+    </>
   );
 }

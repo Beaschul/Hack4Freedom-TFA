@@ -1,6 +1,6 @@
 import { useState } from "react";
-import EduHeader from "../components/EduHeader";
-import PageHeader from "../components/PageHeader";
+import Title from "../components/Title";
+import BackButton from "../components/BackButton";
 
 interface Section {
   id: string;
@@ -385,36 +385,40 @@ export default function EducationPage({ onBack }: { onBack: () => void }) {
   if (active) {
     const current = sections.find((s) => s.id === active)!;
     return (
-      <main className="card">
-        <EduHeader
-          title={current.title}
-          icon={current.icon}
-          onBack={() => setActive(null)}
-        />
-        <section className="receive-section edu-section">
-          {current.content}
-        </section>
-      </main>
+      <>
+        <Title>
+          {current.icon} {current.title}
+        </Title>
+        <main className="card card-with-title">
+          <BackButton onBack={() => setActive(null)} />
+          <section className="receive-section edu-section">
+            {current.content}
+          </section>
+        </main>
+      </>
     );
   }
 
   return (
-    <main className="card">
-      <PageHeader title="Education" onBack={onBack} />
-      <div className="edu-list">
-        {sections.map((s) => (
-          <button
-            key={s.id}
-            className="edu-list-btn"
-            type="button"
-            onClick={() => setActive(s.id)}
-          >
-            <span className="edu-list-icon">{s.icon}</span>
-            <span className="edu-list-label">{s.title}</span>
-            <span className="edu-list-arrow">→</span>
-          </button>
-        ))}
-      </div>
-    </main>
+    <>
+      <Title>Education</Title>
+      <main className="card card-with-title">
+        <BackButton onBack={onBack} />
+        <div className="edu-list">
+          {sections.map((s) => (
+            <button
+              key={s.id}
+              className="edu-list-btn"
+              type="button"
+              onClick={() => setActive(s.id)}
+            >
+              <span className="edu-list-icon">{s.icon}</span>
+              <span className="edu-list-label">{s.title}</span>
+              <span className="edu-list-arrow">→</span>
+            </button>
+          ))}
+        </div>
+      </main>
+    </>
   );
 }

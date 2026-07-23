@@ -35,14 +35,21 @@ export default function BalanceCard({ payments }: { payments: Payment[] | null }
 
   return (
     <div className="balance-card">
-      <div className="balance-row">
-        <span className="balance-value">{balanceSats.toLocaleString()}</span>
-        <span className="balance-unit">sats</span>
+      <div className="balance-text">
+        <div className="balance-row">
+          <span className="balance-value">{balanceSats.toLocaleString()}</span>
+          <div className="balance-column">
+            <span className="balance-unit">sats</span>
+            {brlValue !== null && (
+              <p className="balance-fiat">= {formatBrl(brlValue)}</p>
+            )}
+          </div>
+        </div>
       </div>
-      {brlValue !== null && (
-        <p className="balance-fiat">{formatBrl(brlValue)}</p>
-      )}
-      <Sparkline points={series} />
+
+      <div className="balance-chart">
+        <Sparkline points={series} />
+      </div>
     </div>
   );
 }

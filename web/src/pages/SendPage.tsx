@@ -1,4 +1,5 @@
-import PageHeader from "../components/PageHeader";
+import Title from "../components/Title";
+import BackButton from "../components/BackButton";
 import ReceiveInvoice from "../components/ReceiveInvoice";
 
 export default function SendPage({
@@ -11,9 +12,12 @@ export default function SendPage({
   initialAddress?: string;
 }) {
   return (
-    <main className="card">
-      <PageHeader title="Send" onBack={onBack} />
-      <ReceiveInvoice onPaid={onPaid} initialAddress={initialAddress} />
-    </main>
+    <>
+      <Title>Send</Title>
+      <main className="card card-with-title">
+        <BackButton onBack={onBack} />
+        <ReceiveInvoice onPaid={onPaid} initialAddress={initialAddress} />
+      </main>
+    </>
   );
 }

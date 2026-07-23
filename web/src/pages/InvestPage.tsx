@@ -1,5 +1,6 @@
 import { useState } from "react";
-import PageHeader from "../components/PageHeader";
+import Title from "../components/Title";
+import BackButton from "../components/BackButton";
 import PriceChart from "../components/PriceChart";
 import { useBtcHistory, RANGES, type Range } from "../hooks/useBtcHistory";
 
@@ -75,88 +76,92 @@ export default function InvestPage({ onBack }: { onBack: () => void }) {
   const { data, error, loading } = useBtcHistory(range);
 
   return (
-    <main className="card">
-      <PageHeader title="Invest" onBack={onBack} />
+    <>
+      <Title>Invest</Title>
 
-      <section className="receive-section invest-section">
-        <div className="invest-header">
-          <h2 className="invest-title">Bitcoin (BTC)</h2>
-          <p className="invest-subtitle">price in BRL</p>
-        </div>
+      <main className="card card-with-title">
+        <BackButton onBack={onBack} />
 
-        <div className="range-tabs">
-          {RANGES.map((r) => (
-            <button
-              key={r.key}
-              className={`partner-filter ${range === r.key ? "active" : ""}`}
-              type="button"
-              onClick={() => setRange(r.key)}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <section className="receive-section invest-section">
+          <div className="invest-header">
+            <h2 className="invest-title">Bitcoin (BTC)</h2>
+            <p className="invest-subtitle">price in BRL</p>
+          </div>
 
-        {loading && !data && <p className="history-empty">loading chart…</p>}
-        {error && <div className="error-banner show">{error}</div>}
-        {data && data.length > 0 && <PriceChart data={data} />}
-
-        <div className="invest-insight">
-          <p>
-            {data && data.length > 1
-              ? (() => {
-                  const pct = ((data[data.length - 1].price - data[0].price) / data[0].price) * 100;
-                  if (pct > 0)
-                    return `Bitcoin subiu ${pct.toFixed(1)}% neste período. Considerando comprar mais? 📈`;
-                  return `Bitcoin caiu ${Math.abs(pct).toFixed(1)}% neste período. Pode ser uma boa oportunidade de compra. 📉`;
-                })()
-              : "carregando dados…"}
-          </p>
-        </div>
-      </section>
-
-      <section className="receive-section buy-section">
-        <div className="invest-header">
-          <h2 className="invest-title">Comprar Bitcoin</h2>
-          <p className="invest-subtitle">com Pix ou cartão de crédito</p>
-        </div>
-
-        <ul className="partner-list">
-          {EXCHANGES.map((ex) => (
-            <li
-              key={ex.name}
-              className="partner-card"
-              style={{ background: `linear-gradient(135deg, ${ex.color}cc, ${ex.color}66)` }}
-            >
-              <span className="partner-icon">{ex.icon}</span>
-              <div className="partner-info">
-                <span className="partner-name">
-                  {ex.name}
-                  {ex.lightning && <span className="lightning-badge">⚡ Lightning</span>}
-                </span>
-                <span className="partner-desc">
-                  {ex.method} · taxa {ex.fee}
-                </span>
-              </div>
-              <a
-                className="partner-link"
-                href={ex.url}
-                target="_blank"
-                rel="noopener noreferrer"
+          <div className="range-tabs">
+            {RANGES.map((r) => (
+              <button
+                key={r.key}
+                className={`partner-filter ${range === r.key ? "active" : ""}`}
+                type="button"
+                onClick={() => setRange(r.key)}
               >
-                comprar →
-              </a>
-            </li>
-          ))}
-        </ul>
+                {r.label}
+              </button>
+            ))}
+          </div>
 
-        <div className="invest-insight">
-          <p>
-            💡 Dica: compre Bitcoin na exchange, faça o saque on-chain para sua carteira Spark.
-            O Breez SDK converte automaticamente para Lightning.
-          </p>
-        </div>
-      </section>
-    </main>
+          {loading && !data && <p className="history-empty">loading chart…</p>}
+          {error && <div className="error-banner show">{error}</div>}
+          {data && data.length > 0 && <PriceChart data={data} />}
+
+          <div className="invest-insight">
+            <p>
+              {data && data.length > 1
+                ? (() => {
+                    const pct = ((data[data.length - 1].price - data[0].price) / data[0].price) * 100;
+                    if (pct > 0)
+                      return `Bitcoin subiu ${pct.toFixed(1)}% neste período. Considerando comprar mais? 📈`;
+                    return `Bitcoin caiu ${Math.abs(pct).toFixed(1)}% neste período. Pode ser uma boa oportunidade de compra. 📉`;
+                  })()
+                : "carregando dados…"}
+            </p>
+          </div>
+        </section>
+
+        <section className="receive-section buy-section">
+          <div className="invest-header">
+            <h2 className="invest-title">Comprar Bitcoin</h2>
+            <p className="invest-subtitle">com Pix ou cartão de crédito</p>
+          </div>
+
+          <ul className="partner-list">
+            {EXCHANGES.map((ex) => (
+              <li
+                key={ex.name}
+                className="partner-card"
+                style={{ background: `linear-gradient(135deg, ${ex.color}cc, ${ex.color}66)` }}
+              >
+                <span className="partner-icon">{ex.icon}</span>
+                <div className="partner-info">
+                  <span className="partner-name">
+                    {ex.name}
+                    {ex.lightning && <span className="lightning-badge">⚡ Lightning</span>}
+                  </span>
+                  <span className="partner-desc">
+                    {ex.method} · taxa {ex.fee}
+                  </span>
+                </div>
+                <a
+                  className="partner-link"
+                  href={ex.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  comprar →
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="invest-insight">
+            <p>
+              💡 Dica: compre Bitcoin na exchange, faça o saque on-chain para sua carteira Spark.
+              O Breez SDK converte automaticamente para Lightning.
+            </p>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
