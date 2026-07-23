@@ -8,6 +8,7 @@ import WalletApp from "./pages/WalletApp";
 import PartnersPage from "./pages/PartnersPage";
 import InvestPage from "./pages/InvestPage";
 import TamagoxiPage from "./pages/TamagoxiPage";
+import EducationPage from "./pages/EducationPage";
 import "./styles.css";
 
 function AppInner() {
@@ -48,6 +49,15 @@ function AppInner() {
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
         <TamagoxiPage onBack={() => setMenu("home")} />
+      </>
+    );
+  }
+
+  if (menu === "education") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <EducationPage onBack={() => setMenu("home")} />
       </>
     );
   }
