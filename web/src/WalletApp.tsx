@@ -130,13 +130,6 @@ export default function WalletApp() {
 
   return (
     <>
-      <div className="sparkle" style={{ top: "8%", left: "8%" }}>🌸</div>
-      <div className="sparkle" style={{ top: "15%", right: "10%", animationDelay: "-2s" }}>✨</div>
-      <div className="sparkle" style={{ bottom: "12%", left: "12%", animationDelay: "-4s" }}>💖</div>
-      <div className="sparkle" style={{ bottom: "20%", right: "8%", animationDelay: "-1s" }}>⚡</div>
-      <div className="sparkle" style={{ top: "45%", left: "4%", animationDelay: "-3s" }}>🎀</div>
-      <div className="sparkle" style={{ top: "55%", right: "4%", animationDelay: "-5s" }}>✨</div>
-
       <main className="card">
         <h1>⚡ spark wallet 🎀</h1>
         <p className="subtitle">kawaii mainnet Lightning · Breez SDK (Spark)</p>

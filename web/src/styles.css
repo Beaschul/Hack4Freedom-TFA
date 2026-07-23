@@ -1,10 +1,7 @@
 /* ---- light theme (default) ---- */
 :root,
 :root[data-theme="light"] {
-  --bg: #ffe1ee;
   --bg-soft: #fff0f6;
-  --bg-glow-1: #fff0f6;
-  --bg-glow-2: #ffd6e8;
   --pink: #ff8fc0;
   --pink-deep: #f25d9c;
   --pink-line: #ffb6d5;
@@ -17,15 +14,13 @@
   --warn-bg: #fff3cd;
   --warn-ink: #8a6d1a;
   --qr-bg: #fff;
+  --bg-gradient: #c5a8d4, #dea6ca, #e3bbb1, #cac9d5, #9fe9dd, #c5a8d4;
   color-scheme: light;
 }
 
 /* ---- dark theme ---- */
 :root[data-theme="dark"] {
-  --bg: #1a1228;
   --bg-soft: #241830;
-  --bg-glow-1: #2e1a3a;
-  --bg-glow-2: #1f1530;
   --pink: #ff8fc0;
   --pink-deep: #ff7eb0;
   --pink-line: #4a2a3e;
@@ -38,6 +33,7 @@
   --warn-bg: #3a2e1a;
   --warn-ink: #ffd166;
   --qr-bg: #fff;
+  --bg-gradient: #3d1b4c, #611741, #663322, #404957, #365b50, #3d1b4c;
   color-scheme: dark;
 }
 
@@ -52,17 +48,28 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(circle at 15% 20%, var(--bg-glow-1) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, var(--bg-glow-2) 0%, transparent 50%),
-    var(--bg);
+  background: linear-gradient(135deg, var(--bg-gradient));
+  background-size: 400% 400%;
+  animation: gradient-flow 18s ease-in-out infinite;
   color: var(--ink);
   font-family: "Segoe UI", ui-rounded, -apple-system, system-ui, sans-serif;
   display: grid;
   place-items: center;
   padding: 24px;
   overflow-x: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .sparkle {
