@@ -63,8 +63,8 @@ function AppInner() {
     );
   }
 
-  const item = ({ home: "Home", partners: "Partners", invest: "Invest", buy: "Buy", tamagoxi: "Tamagoxi", education: "Education", health: "Health" } as const)[menu];
-  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", buy: "₿", tamagoxi: "👾", education: "📚", health: "❤️" } as const)[menu];
+  const item = ({ home: "Home", partners: "Partners", invest: "Invest", tamagoxi: "Tamagoxi", education: "Education", health: "Health" } as const)[menu];
+  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", tamagoxi: "👾", education: "📚", health: "❤️" } as const)[menu];
 
   return (
     <>

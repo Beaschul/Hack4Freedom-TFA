@@ -6,7 +6,6 @@ export type MenuItem =
   | "home"
   | "partners"
   | "invest"
-  | "buy"
   | "tamagoxi"
   | "education"
   | "health";
@@ -15,7 +14,6 @@ const MENU_ITEMS: { key: MenuItem; label: string; icon: string }[] = [
   { key: "home", label: "Home", icon: "🏠" },
   { key: "partners", label: "Partners", icon: "🤝" },
   { key: "invest", label: "Invest", icon: "📈" },
-  { key: "buy", label: "Buy", icon: "₿" },
   { key: "tamagoxi", label: "Tamagoxi", icon: "👾" },
   { key: "education", label: "Education", icon: "📚" },
   { key: "health", label: "Health", icon: "❤️" },
