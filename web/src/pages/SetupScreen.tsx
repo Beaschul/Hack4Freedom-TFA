@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { generateMnemonic, validateMnemonic } from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
-import { useWallet } from "./wallet";
+import { useWallet } from "../hooks/useWallet";
 
 export default function SetupScreen() {
   const { connect, status, error } = useWallet();

@@ -1,23 +1,8 @@
-import { WalletProvider, useWallet } from "./wallet";
-import { useTheme } from "./useTheme";
-import SetupScreen from "./SetupScreen";
-import WalletApp from "./WalletApp";
+import { WalletProvider, useWallet } from "./hooks/useWallet";
+import ThemeToggle from "./components/ThemeToggle";
+import SetupScreen from "./pages/SetupScreen";
+import WalletApp from "./pages/WalletApp";
 import "./styles.css";
-
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  return (
-    <button
-      className="theme-toggle"
-      type="button"
-      onClick={toggleTheme}
-      title={theme === "light" ? "switch to dark mode" : "switch to light mode"}
-      aria-label="toggle theme"
-    >
-      {theme === "light" ? "🌙" : "☀️"}
-    </button>
-  );
-}
 
 function AppInner() {
   const { status } = useWallet();
