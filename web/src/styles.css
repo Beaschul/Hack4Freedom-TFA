@@ -462,3 +462,136 @@ button:disabled {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--pink-line);
 }
+
+/* ---- transaction history ---- */
+
+.history-toggle {
+  margin-top: 14px;
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--pink-line);
+  border-radius: 999px;
+}
+
+.history-empty {
+  margin: 16px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--pink-line);
+  text-align: left;
+}
+
+.history-dir {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.history-dir.recv {
+  background: rgba(54, 91, 80, 0.18);
+  color: #365b50;
+}
+
+.history-dir.send {
+  background: rgba(242, 93, 156, 0.18);
+  color: var(--pink-deep);
+}
+
+.history-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.history-desc {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-soft);
+}
+
+.history-amount {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+
+.history-value {
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.history-value.recv {
+  color: #365b50;
+}
+
+.history-value.send {
+  color: var(--pink-deep);
+}
+
+.history-status {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.history-status.pending {
+  color: var(--gold);
+}
+
+.history-status.failed {
+  color: #d34787;
+}
+
+/* dark theme tweaks for direction colors */
+:root[data-theme="dark"] .history-dir.recv {
+  background: rgba(54, 91, 80, 0.35);
+  color: #6fb89e;
+}
+
+:root[data-theme="dark"] .history-value.recv {
+  color: #6fb89e;
+}

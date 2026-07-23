@@ -3,6 +3,7 @@ import { decode as decodeBolt11 } from "light-bolt11-decoder";
 import QRCode from "qrcode";
 import { useWallet } from "./wallet";
 import { confetti } from "./confetti";
+import PaymentHistory from "./PaymentHistory";
 
 interface ActiveInvoice {
   invoice: string;
@@ -193,6 +194,8 @@ export default function WalletApp() {
         <p className="footer-note">
           non-custodial · your mnemonic controls this wallet · back it up!
         </p>
+
+        <PaymentHistory />
 
         <button className="secondary lock-btn" type="button" onClick={disconnect}>
           🔒 lock wallet
