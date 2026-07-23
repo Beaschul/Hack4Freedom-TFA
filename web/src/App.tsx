@@ -1,15 +1,37 @@
+import { useState } from "react";
 import { WalletProvider, useWallet } from "./hooks/useWallet";
-import ThemeToggle from "./components/ThemeToggle";
+import HamburgerMenu, { type MenuItem } from "./components/HamburgerMenu";
+import ComingSoon from "./components/ComingSoon";
+import PageHeader from "./components/PageHeader";
 import SetupScreen from "./pages/SetupScreen";
 import WalletApp from "./pages/WalletApp";
 import "./styles.css";
 
 function AppInner() {
   const { status } = useWallet();
+  const [menu, setMenu] = useState<MenuItem>("home");
+
+  if (status !== "connected") return <SetupScreen />;
+
+  if (menu === "home") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <WalletApp />
+      </>
+    );
+  }
+
+  const item = ({ home: "Home", partners: "Partners", invest: "Invest", buy: "Buy", tamagoxi: "Tamagoxi", education: "Education", health: "Health" } as const)[menu];
+  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", buy: "₿", tamagoxi: "👾", education: "📚", health: "❤️" } as const)[menu];
+
   return (
     <>
-      <ThemeToggle />
-      {status === "connected" ? <WalletApp /> : <SetupScreen />}
+      <HamburgerMenu current={menu} onNavigate={setMenu} />
+      <main className="card">
+        <PageHeader title={item} onBack={() => setMenu("home")} />
+        <ComingSoon title={item} icon={icon} />
+      </main>
     </>
   );
 }
