@@ -1,6 +1,18 @@
 import { useWallet } from "../hooks/useWallet";
+import { useBtcPrice } from "../hooks/useBtcPrice";
 import type { Payment } from "@breeztech/breez-sdk-spark";
 import Sparkline from "./Sparkline";
+
+const SATS_PER_BTC = 100_000_000;
+
+function formatBrl(value: number): string {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
 
 function buildBalanceSeries(payments: Payment[]): number[] {
   const sorted = [...payments].sort((a, b) => a.timestamp - b.timestamp);
@@ -16,7 +28,10 @@ function buildBalanceSeries(payments: Payment[]): number[] {
 
 export default function BalanceCard({ payments }: { payments: Payment[] | null }) {
   const { balanceSats } = useWallet();
+  const { btcBrl } = useBtcPrice();
   const series = payments ? buildBalanceSeries(payments) : [];
+
+  const brlValue = btcBrl ? (balanceSats / SATS_PER_BTC) * btcBrl : null;
 
   return (
     <div className="balance-card">
@@ -24,6 +39,9 @@ export default function BalanceCard({ payments }: { payments: Payment[] | null }
         <span className="balance-value">{balanceSats.toLocaleString()}</span>
         <span className="balance-unit">sats</span>
       </div>
+      {brlValue !== null && (
+        <p className="balance-fiat">{formatBrl(brlValue)}</p>
+      )}
       <Sparkline points={series} />
     </div>
   );
