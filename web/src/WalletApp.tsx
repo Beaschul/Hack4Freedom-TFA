@@ -3,7 +3,7 @@ import { decode as decodeBolt11 } from "light-bolt11-decoder";
 import QRCode from "qrcode";
 import { useWallet } from "./wallet";
 import { confetti } from "./confetti";
-import PaymentHistory from "./PaymentHistory";
+import BalanceCard from "./BalanceCard";
 
 interface ActiveInvoice {
   invoice: string;
@@ -16,14 +16,19 @@ interface ActiveInvoice {
 function paymentHashOf(bolt11: string): string | null {
   try {
     const decoded = decodeBolt11(bolt11);
-    return decoded.sections.find((s) => s.name === "payment_hash")?.value?.toLowerCase() ?? null;
+    return (
+      decoded.sections
+        .find((s) => s.name === "payment_hash")
+        ?.value?.toLowerCase() ?? null
+    );
   } catch {
     return null;
   }
 }
 
 export default function WalletApp() {
-  const { sdk, balanceSats, refreshBalance, disconnect, onPaymentSucceeded } = useWallet();
+  const { sdk, refreshBalance, disconnect, onPaymentSucceeded } =
+    useWallet();
   const [amount, setAmount] = useState(21);
   const [busy, setBusy] = useState(false);
   const [invoice, setInvoice] = useState<ActiveInvoice | null>(null);
@@ -53,12 +58,19 @@ export default function WalletApp() {
 
     const poll = async () => {
       try {
-        const res = await sdk.listPayments({ statusFilter: ["completed"], limit: 50 });
+        const res = await sdk.listPayments({
+          statusFilter: ["completed"],
+          limit: 50,
+        });
         if (!active) return;
         const match = (res.payments || []).some((p) => {
           const d = p.details;
-          if (!d || (d.type !== "lightning" && d.type !== "spark")) return false;
-          return d.htlcDetails?.paymentHash?.toLowerCase() === invoice.hash!.toLowerCase();
+          if (!d || (d.type !== "lightning" && d.type !== "spark"))
+            return false;
+          return (
+            d.htlcDetails?.paymentHash?.toLowerCase() ===
+            invoice.hash!.toLowerCase()
+          );
         });
         if (match) {
           setPaid(true);
@@ -96,11 +108,14 @@ export default function WalletApp() {
         });
         const invoiceStr = response.paymentRequest;
         const hash = paymentHashOf(invoiceStr);
-        const qr = await QRCode.toDataURL(`lightning:${invoiceStr.toUpperCase()}`, {
-          errorCorrectionLevel: "M",
-          margin: 2,
-          scale: 6,
-        });
+        const qr = await QRCode.toDataURL(
+          `lightning:${invoiceStr.toUpperCase()}`,
+          {
+            errorCorrectionLevel: "M",
+            margin: 2,
+            scale: 6,
+          },
+        );
         setInvoice({
           invoice: invoiceStr,
           hash,
@@ -132,19 +147,9 @@ export default function WalletApp() {
   return (
     <>
       <main className="card">
-        <h1>⚡ spark wallet 🎀</h1>
-        <p className="subtitle">kawaii mainnet Lightning · Breez SDK (Spark)</p>
+        <h1>Minha Carteira</h1>
 
-        <button
-          className="balance"
-          type="button"
-          title="tap to refresh"
-          onClick={() => {
-            refreshBalance();
-          }}
-        >
-          💰 balance: <span>{balanceSats}</span> sats
-        </button>
+        <BalanceCard />
 
         <form onSubmit={handleSubmit}>
           <div>
@@ -172,7 +177,8 @@ export default function WalletApp() {
               <img src={invoice.qr} alt="Lightning invoice QR code" />
             </div>
             <p className="waiting">
-              waiting for payment<span className="dots" />
+              waiting for payment
+              <span className="dots" />
             </p>
             <button className="copy-link" type="button" onClick={handleCopy}>
               {copied ? "copied! ✓" : "copy invoice"}
@@ -195,9 +201,11 @@ export default function WalletApp() {
           non-custodial · your mnemonic controls this wallet · back it up!
         </p>
 
-        <PaymentHistory />
-
-        <button className="secondary lock-btn" type="button" onClick={disconnect}>
+        <button
+          className="secondary lock-btn"
+          type="button"
+          onClick={disconnect}
+        >
           🔒 lock wallet
         </button>
       </main>

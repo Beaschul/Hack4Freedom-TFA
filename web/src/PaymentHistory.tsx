@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useState } from "react";
-import { useWallet } from "./wallet";
 import type { Payment } from "@breeztech/breez-sdk-spark";
 
 function formatDate(timestamp: number): string {
@@ -28,41 +26,7 @@ function getDescription(p: Payment): string {
   return p.method;
 }
 
-export default function PaymentHistory() {
-  const { sdk, onPaymentSucceeded } = useWallet();
-  const [payments, setPayments] = useState<Payment[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchPayments = useCallback(async () => {
-    if (!sdk) return;
-    setLoading(true);
-    try {
-      const res = await sdk.listPayments({ limit: 50, sortAscending: false });
-      setPayments(res.payments ?? []);
-      setError(null);
-    } catch (err) {
-      setError(String(err instanceof Error ? err.message : err));
-    } finally {
-      setLoading(false);
-    }
-  }, [sdk]);
-
-  useEffect(() => {
-    fetchPayments();
-    const id = setInterval(fetchPayments, 10000);
-    return () => clearInterval(id);
-  }, [fetchPayments]);
-
-  // Refresh when a new payment comes in.
-  useEffect(() => {
-    return onPaymentSucceeded(() => {
-      fetchPayments();
-    });
-  }, [onPaymentSucceeded, fetchPayments]);
-
-  if (loading && !payments) return <p className="history-empty">loading…</p>;
-  if (error) return <p className="history-empty">{error}</p>;
+export default function PaymentHistory({ payments }: { payments: Payment[] | null }) {
   if (!payments || payments.length === 0)
     return <p className="history-empty">no transactions yet 💫</p>;
 
