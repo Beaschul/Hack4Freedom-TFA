@@ -5,20 +5,21 @@ import BalanceCard from "../components/BalanceCard";
 import PaymentHistory from "../components/PaymentHistory";
 import SendPage from "./SendPage";
 import ReceivePage from "./ReceivePage";
-import BuyPage from "./BuyPage";
+import ScanPage from "./ScanPage";
 
-type Page = "main" | "send" | "receive" | "buy";
+type Page = "main" | "send" | "receive" | "scan";
 
 const ACTIONS: { key: Page; label: string; icon: string }[] = [
   { key: "send", label: "Send", icon: "↑" },
   { key: "receive", label: "Receive", icon: "↓" },
-  { key: "buy", label: "Buy", icon: "₿" },
+  { key: "scan", label: "Scan", icon: "📷" },
 ];
 
 export default function WalletApp() {
   const { sdk, refreshBalance, disconnect, onPaymentSucceeded } = useWallet();
   const [payments, setPayments] = useState<Payment[] | null>(null);
   const [page, setPage] = useState<Page>("main");
+  const [scannedAddress, setScannedAddress] = useState<string | undefined>(undefined);
 
   const fetchPayments = useCallback(async () => {
     if (!sdk) return;
@@ -55,9 +56,26 @@ export default function WalletApp() {
     });
   }, [onPaymentSucceeded, refreshAll]);
 
-  if (page === "send") return <SendPage onBack={() => setPage("main")} onPaid={refreshAll} />;
-  if (page === "receive") return <ReceivePage onBack={() => setPage("main")} onPaid={refreshAll} />;
-  if (page === "buy") return <BuyPage onBack={() => setPage("main")} />;
+  if (page === "send")
+    return (
+      <SendPage
+        onBack={() => setPage("main")}
+        onPaid={refreshAll}
+        initialAddress={scannedAddress}
+      />
+    );
+  if (page === "receive")
+    return <ReceivePage onBack={() => setPage("main")} onPaid={refreshAll} />;
+  if (page === "scan")
+    return (
+      <ScanPage
+        onBack={() => setPage("main")}
+        onScan={(data) => {
+          setScannedAddress(data);
+          setPage("send");
+        }}
+      />
+    );
 
   return (
     <>
@@ -72,7 +90,10 @@ export default function WalletApp() {
               key={a.key}
               className="action-btn"
               type="button"
-              onClick={() => setPage(a.key)}
+              onClick={() => {
+                setScannedAddress(undefined);
+                setPage(a.key);
+              }}
             >
               <span className="action-icon">{a.icon}</span>
               <span className="action-label">{a.label}</span>

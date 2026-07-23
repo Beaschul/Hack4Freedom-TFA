@@ -14,10 +14,16 @@ function formatBrl(value: number): string {
   });
 }
 
-export default function ReceiveInvoice({ onPaid }: { onPaid?: () => void }) {
+export default function ReceiveInvoice({
+  onPaid,
+  initialAddress,
+}: {
+  onPaid?: () => void;
+  initialAddress?: string;
+}) {
   const { sdk, balanceSats } = useWallet();
   const { btcBrl } = useBtcPrice();
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState(initialAddress ?? "");
   const [amount, setAmount] = useState<number | "">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
