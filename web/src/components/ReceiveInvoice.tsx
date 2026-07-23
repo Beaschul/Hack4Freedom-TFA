@@ -1,9 +1,28 @@
 import { useCallback, useRef, useState } from "react";
+import { decode as decodeBolt11 } from "light-bolt11-decoder";
 import { useWallet } from "../hooks/useWallet";
 import { useBtcPrice } from "../hooks/useBtcPrice";
 import { confetti } from "../lib/confetti";
 
 const SATS_PER_BTC = 100_000_000;
+const MSATS_PER_SAT = 1_000n;
+
+function bolt11AmountSats(input: string): number | null {
+  try {
+    const invoice = input.trim().replace(/^lightning:/i, "");
+    const decoded = decodeBolt11(invoice);
+    const amountSection = decoded.sections.find((section) => section.name === "amount");
+    if (!amountSection) return null;
+
+    const amountMsats = BigInt(amountSection.value);
+    if (amountMsats <= 0n || amountMsats % MSATS_PER_SAT !== 0n) return null;
+
+    const amountSats = Number(amountMsats / MSATS_PER_SAT);
+    return Number.isSafeInteger(amountSats) ? amountSats : null;
+  } catch {
+    return null;
+  }
+}
 
 function formatBrl(value: number): string {
   return value.toLocaleString("pt-BR", {
@@ -40,6 +59,15 @@ export default function ReceiveInvoice({
     setAmount(balanceSats);
     setFieldError(null);
   }, [balanceSats]);
+
+  const handleAddressBlur = useCallback(() => {
+    const invoiceAmount = bolt11AmountSats(address);
+    if (invoiceAmount === null) return;
+
+    setAmount(invoiceAmount);
+    if (fieldError === "amount") setFieldError(null);
+    if (error) setError(null);
+  }, [address, error, fieldError]);
 
   const validateAndFocus = useCallback((): boolean => {
     if (!address.trim()) {
@@ -136,6 +164,7 @@ export default function ReceiveInvoice({
             placeholder="user@domain.com or bolt11 invoice"
             autoFocus
             spellCheck={false}
+            onBlur={handleAddressBlur}
             onChange={(e) => {
               setAddress(e.target.value);
               if (fieldError === "address") setFieldError(null);
