@@ -2,13 +2,12 @@
 
 Um projeto fofo para acompanhar informações de Bitcoin — carteira Lightning
 mainnet **non-custodial** sobre o Breez SDK (Spark). O SDK roda inteiramente no
-browser (WASM); cada usuário traz a própria mnemonic. Não há backend.
+browser (WASM); cada usuário traz a própria mnemonic.
 
 ## 📁 Estrutura
 
 ```
 Hack4Freedom-TFA/
-├── app/            # versão original monolítica (referência — pode remover)
 ├── server/         # backend Lambda da versão anterior (não usado mais)
 └── web/            # frontend React + Vite + TypeScript (estático, non-custodial)
     ├── src/
@@ -42,30 +41,6 @@ Na primeira vez, clique em **create new wallet** — o app gera uma mnemonic de
 12 palavras. **Anote e guarde** — ela controla os fundos. Em sessões seguintes
 no mesmo browser, o estado da carteira persiste via IndexedDB; use **import
 existing wallet** para restaurar com a mnemonic.
-
-## 🚀 Deploy (estático — S3 / CloudFront / Netlify / Vercel)
-
-Como não há backend, é só servir os arquivos estáticos:
-
-```bash
-cd web
-echo 'VITE_BREEZ_API_KEY=sua_chave' > .env.production
-npm run build                 # gera web/dist/
-```
-
-### Opção A: S3 + CloudFront
-
-```bash
-aws s3 sync dist/ s3://seu-bucket/ --delete
-```
-
-Coloque um CloudFront na frente do bucket (recomendado para HTTPS + cache).
-
-### Opção B: Netlify / Vercel
-
-Aponte o deploy para a pasta `web/`, build command `npm run build`,
-publish directory `dist`. Configure `VITE_BREEZ_API_KEY` nas env vars da
-plataforma.
 
 > ⚠️ O `VITE_BREEZ_API_KEY` fica no bundle do frontend. Para um demo isso é
 > fine — a chave só dá acesso à infra do Breez, **não** controla fundos. A
