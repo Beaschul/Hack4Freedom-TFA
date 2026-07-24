@@ -305,7 +305,7 @@ export default function EducationPage({ onBack }: { onBack: () => void }) {
 
           <h4 className="edu-step-title">Passo 3 — Enviar Bitcoin</h4>
           <p>
-            Vá em "Send". Cole um endereço Lightning ou invoice de quem você
+            Vá em "Enviar". Cole um endereço Lightning ou invoice de quem você
             quer pagar, digite o valor e clique em enviar.
           </p>
 

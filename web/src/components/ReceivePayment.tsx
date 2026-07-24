@@ -60,9 +60,11 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
         if (!active) return;
         const match = (res.payments || []).some((p) => {
           const d = p.details;
-          if (!d || (d.type !== "lightning" && d.type !== "spark")) return false;
+          if (!d || (d.type !== "lightning" && d.type !== "spark"))
+            return false;
           return (
-            d.htlcDetails?.paymentHash?.toLowerCase() === invoice.hash!.toLowerCase()
+            d.htlcDetails?.paymentHash?.toLowerCase() ===
+            invoice.hash!.toLowerCase()
           );
         });
         if (match) {
@@ -153,7 +155,7 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
           />
         </div>
         <button className="invoice-btn" type="submit" disabled={busy}>
-          make an invoice 🧾💕
+          FAZER UM INVOICE
         </button>
       </form>
 
@@ -165,11 +167,11 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
             <img src={invoice.qr} alt="Lightning invoice QR code" />
           </div>
           <p className="waiting">
-            waiting for payment
+            aguardando pagamento
             <span className="dots" />
           </p>
           <button className="copy-link" type="button" onClick={handleCopy}>
-            {copied ? "copied! ✓" : "copy invoice"}
+            {copied ? "copiado! ✓" : "copiar invoice"}
           </button>
         </div>
       )}
@@ -177,10 +179,15 @@ export default function ReceivePayment({ onPaid }: { onPaid?: () => void }) {
       {paid && invoice && (
         <div className="success show">
           <img src="/cat.png" alt="The 1-sat cat celebrates your payment" />
-          <h2>payment received!! 🎉</h2>
-          <p>{invoice.amountSats} sats are in the wallet, nya~</p>
-          <button className="again" type="button" onClick={handleAgain}>
-            make another 💕
+          <h2>Pagamento Recebido!! 🎉</h2>
+          <p>{invoice.amountSats} sats já estão na sua wallet, nya~</p>
+          <button
+            className="invoice-btn"
+            type="button"
+            onClick={handleAgain}
+            style={{ marginTop: 20 }}
+          >
+            faça outra 💕
           </button>
         </div>
       )}

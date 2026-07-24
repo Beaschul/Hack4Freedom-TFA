@@ -11,7 +11,9 @@ function bolt11AmountSats(input: string): number | null {
   try {
     const invoice = input.trim().replace(/^lightning:/i, "");
     const decoded = decodeBolt11(invoice);
-    const amountSection = decoded.sections.find((section) => section.name === "amount");
+    const amountSection = decoded.sections.find(
+      (section) => section.name === "amount",
+    );
     if (!amountSection) return null;
 
     const amountMsats = BigInt(amountSection.value);
@@ -46,7 +48,9 @@ export default function ReceiveInvoice({
   const [amount, setAmount] = useState<number | "">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [fieldError, setFieldError] = useState<"address" | "amount" | null>(null);
+  const [fieldError, setFieldError] = useState<"address" | "amount" | null>(
+    null,
+  );
   const [success, setSuccess] = useState<string | null>(null);
 
   const addressRef = useRef<HTMLInputElement>(null);
@@ -135,7 +139,7 @@ export default function ReceiveInvoice({
 
         void payment;
         confetti();
-        setSuccess(`Sent ${amountNum} sats!`);
+        setSuccess(`Enviado ${amountNum} sats!`);
         onPaid?.();
         setAddress("");
         setAmount("");
@@ -154,7 +158,9 @@ export default function ReceiveInvoice({
   return (
     <section className="receive-section send-section">
       <form onSubmit={handleSubmit} className="send-form">
-        <div className={`field ${fieldError === "address" ? "field-error" : ""}`}>
+        <div
+          className={`field ${fieldError === "address" ? "field-error" : ""}`}
+        >
           <label htmlFor="address">lightning address</label>
           <input
             ref={addressRef}
@@ -173,8 +179,10 @@ export default function ReceiveInvoice({
           />
         </div>
 
-        <div className={`field ${fieldError === "amount" ? "field-error" : ""}`}>
-          <label htmlFor="send-amount">amount (sats)</label>
+        <div
+          className={`field ${fieldError === "amount" ? "field-error" : ""}`}
+        >
+          <label htmlFor="send-amount">QUANTIDADE (sats)</label>
           <div className="amount-row">
             <input
               ref={amountRef}
@@ -198,7 +206,9 @@ export default function ReceiveInvoice({
         <div className="send-total">
           <div className="total-row">
             <span className="total-label">total</span>
-            <span className="total-value">{amountNum.toLocaleString()} sats</span>
+            <span className="total-value">
+              {amountNum.toLocaleString()} sats
+            </span>
           </div>
           {brlTotal !== null && (
             <div className="total-row">
@@ -208,15 +218,15 @@ export default function ReceiveInvoice({
           )}
         </div>
 
-        <button type="submit" className="send-btn">
-          {busy ? "sending…" : "send"}
+        <button type="submit" className="invoice-btn">
+          {busy ? "ENVIANDO…" : "ENVIAR"}
         </button>
       </form>
 
       {error && <div className="error-banner show">{error}</div>}
       {success && (
         <div className="success show">
-          <h2>payment sent!! 🎉</h2>
+          <h2>pagamento enviado!! 🎉</h2>
           <p>{success}</p>
         </div>
       )}

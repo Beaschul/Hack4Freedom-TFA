@@ -14,7 +14,7 @@ interface Place {
   link: string;
 }
 
-const FILTERS = ["all", "Clinics", "Pharmacy", "Mental Health", "Reproductive Care"] as const;
+const FILTERS = ["all", "Clínicas", "Saúde Reprodutiva"] as const;
 type Filter = (typeof FILTERS)[number];
 
 export default function HealthPage(_props: { onBack: () => void }) {
@@ -51,8 +51,8 @@ export default function HealthPage(_props: { onBack: () => void }) {
       <main className="card card-with-title wallet-page-card">
         <section className="receive-section partners-section">
           <p className="health-intro">
-            Lugares seguros que aceitam Bitcoin e Lightning — cuidado
-            privado, sem rastreio de cartão.
+            Lugares seguros que aceitam Bitcoin e Lightning — cuidado privado,
+            sem rastreio de cartão.
           </p>
 
           {error && <div className="error-banner show">{error}</div>}

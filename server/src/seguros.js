@@ -7,9 +7,10 @@ const PLANS = [
   {
     id: "sats-life",
     name: "Sats Life",
-    category: "Life",
-    description: "Life insurance with premiums payable in Lightning, no bank trail",
-    discount: "10% off first year",
+    category: "Vida",
+    description:
+      "Seguro de vida com prêmios pagáveis via Lightning, sem rastro bancário",
+    discount: "10% de desconto no primeiro ano",
     icon: "🪦",
     color: "#1b3a4b",
     link: "https://example.com/sats-life",
@@ -17,9 +18,9 @@ const PLANS = [
   {
     id: "bitcoin-health-insure",
     name: "BTC Health Cover",
-    category: "Health",
-    description: "Private health insurance plans paid monthly in sats",
-    discount: "No KYC · instant activation",
+    category: "Saúde",
+    description: "Planos de saúde privados com pagamento mensal em sats",
+    discount: "Sem KYC · ativação imediata",
     icon: "🚑",
     color: "#2d4d2a",
     link: "https://example.com/btc-health-cover",
@@ -27,9 +28,10 @@ const PLANS = [
   {
     id: "rainy-day",
     name: "Rainy Day",
-    category: "Income",
-    description: "Income protection & emergency cover funded in Bitcoin",
-    discount: "Private · no credit check",
+    category: "Renda",
+    description:
+      "Proteção de renda e cobertura emergencial financiada em Bitcoin",
+    discount: "Privado · sem análise de crédito",
     icon: "☔",
     color: "#4a3b2d",
     link: "https://example.com/rainy-day",
@@ -37,8 +39,9 @@ const PLANS = [
   {
     id: "abriga",
     name: "Abriga",
-    category: "Solidarity",
-    description: "Co-funding network for women in vulnerable situations — housing, legal and health support",
+    category: "Solidariedade",
+    description:
+      "Rede de cofinanciamento para mulheres em situação de vulnerabilidade — apoio em moradia, saúde e jurídico",
     discount: "Comunidade · crowdfund em sats",
     icon: "💜",
     color: "#5b1f4d",
@@ -47,8 +50,9 @@ const PLANS = [
   {
     id: "irma-sats",
     name: "Irmã Sats",
-    category: "Solidarity",
-    description: "Mutual aid fund for women leaving violence — funded by the Bitcoin community",
+    category: "Solidariedade",
+    description:
+      "Fundo de ajuda mútua para mulheres saindo de situações de violência — financiado pela comunidade Bitcoin",
     discount: "Doação mensal · saque anônimo",
     icon: "🤲",
     color: "#3d1b4c",

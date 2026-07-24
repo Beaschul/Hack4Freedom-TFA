@@ -20,20 +20,29 @@ function getDescription(p: Payment): string {
   const d = p.details;
   if (!d) return p.method;
   if (d.type === "lightning") return d.description || "lightning payment";
-  if (d.type === "spark") return d.invoiceDetails?.description || "spark payment";
+  if (d.type === "spark")
+    return d.invoiceDetails?.description || "spark payment";
   if (d.type === "token") return "token transfer";
   if (d.type === "deposit") return "on-chain deposit";
   if (d.type === "withdraw") return "on-chain withdraw";
   return p.method;
 }
 
-export default function PaymentHistory({ payments }: { payments: Payment[] | null }) {
+export default function PaymentHistory({
+  payments,
+}: {
+  payments: Payment[] | null;
+}) {
   return (
     <section className="history-section">
       <div className="history-header">
         <div className="history-header-left">
-          <Sparkle className="history-header-icon" size={16} strokeWidth={2.5} />
-          <h2 className="history-title">transactions</h2>
+          <Sparkle
+            className="history-header-icon"
+            size={16}
+            strokeWidth={2.5}
+          />
+          <h2 className="history-title">transações</h2>
         </div>
       </div>
       {!payments || payments.length === 0 ? (
@@ -49,18 +58,24 @@ export default function PaymentHistory({ payments }: { payments: Payment[] | nul
               <li key={p.id} className={`history-item ${status}`}>
                 <DirIcon className="history-dir" size={24} strokeWidth={2.5} />
                 <div className="history-info">
-                  <span className="history-type">{isReceive ? "received" : "sent"}</span>
+                  <span className="history-type">
+                    {isReceive ? "recebido" : "enviado"}
+                  </span>
                   <span className="history-desc">{getDescription(p)}</span>
                 </div>
                 <div className="history-amount">
-                  <span className={`history-value ${isReceive ? "recv" : "send"}`}>
+                  <span
+                    className={`history-value ${isReceive ? "recv" : "send"}`}
+                  >
                     {isReceive ? "+" : "−"}
                     {amount} sats
                   </span>
                   {status !== "completed" ? (
                     <span className={`history-status ${status}`}>{status}</span>
                   ) : (
-                    <span className="history-time">{formatDate(p.timestamp)}</span>
+                    <span className="history-time">
+                      {formatDate(p.timestamp)}
+                    </span>
                   )}
                 </div>
               </li>

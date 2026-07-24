@@ -22,8 +22,8 @@ import ScanPage from "./ScanPage";
 type Page = "main" | "send" | "receive" | "scan";
 
 const ACTIONS: { key: Page; label: string; icon: LucideIcon }[] = [
-  { key: "send", label: "Send", icon: ArrowBigUp },
-  { key: "receive", label: "Receive", icon: ArrowBigDown },
+  { key: "send", label: "Enviar", icon: ArrowBigUp },
+  { key: "receive", label: "Receber", icon: ArrowBigDown },
   { key: "scan", label: "Scan", icon: Camera },
 ];
 
@@ -42,7 +42,9 @@ export default function WalletApp({
   const { sdk, refreshBalance, disconnect, onPaymentSucceeded } = useWallet();
   const [payments, setPayments] = useState<Payment[] | null>(null);
   const [page, setPage] = useState<Page>("main");
-  const [scannedAddress, setScannedAddress] = useState<string | undefined>(undefined);
+  const [scannedAddress, setScannedAddress] = useState<string | undefined>(
+    undefined,
+  );
 
   const fetchPayments = useCallback(async () => {
     if (!sdk) return;

@@ -81,11 +81,10 @@ export default function InvestPage(_props: { onBack: () => void }) {
       <Title>Investir</Title>
 
       <main className="card card-with-title wallet-page-card">
-
         <section className="receive-section invest-section">
           <div className="invest-header">
             <h2 className="invest-title">Bitcoin (BTC)</h2>
-            <p className="invest-subtitle">price in BRL</p>
+            <p className="invest-subtitle">preço em BRL</p>
           </div>
 
           <div className="range-tabs">
@@ -116,7 +115,10 @@ export default function InvestPage(_props: { onBack: () => void }) {
             <p>
               {data && data.length > 1
                 ? (() => {
-                    const pct = ((data[data.length - 1].price - data[0].price) / data[0].price) * 100;
+                    const pct =
+                      ((data[data.length - 1].price - data[0].price) /
+                        data[0].price) *
+                      100;
                     if (pct > 0)
                       return `Bitcoin subiu ${pct.toFixed(1)}% neste período. Considerando comprar mais? 📈`;
                     return `Bitcoin caiu ${Math.abs(pct).toFixed(1)}% neste período. Pode ser uma boa oportunidade de compra. 📉`;
@@ -146,7 +148,9 @@ export default function InvestPage(_props: { onBack: () => void }) {
                 <div className="partner-info">
                   <span className="partner-name">
                     {ex.name}
-                    {ex.lightning && <span className="lightning-badge">⚡ Lightning</span>}
+                    {ex.lightning && (
+                      <span className="lightning-badge">⚡ Lightning</span>
+                    )}
                   </span>
                   <span className="partner-desc">
                     {ex.method} · taxa {ex.fee}
@@ -166,8 +170,9 @@ export default function InvestPage(_props: { onBack: () => void }) {
 
           <div className="invest-insight">
             <p>
-              💡 Dica: compre Bitcoin na exchange, faça o saque on-chain para sua carteira Spark.
-              O Breez SDK converte automaticamente para Lightning.
+              💡 Dica: compre Bitcoin na exchange, faça o saque on-chain para
+              sua carteira Spark. O Breez SDK converte automaticamente para
+              Lightning.
             </p>
           </div>
         </section>
