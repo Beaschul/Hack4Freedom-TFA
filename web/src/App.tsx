@@ -10,6 +10,8 @@ import PartnersPage from "./pages/PartnersPage";
 import InvestPage from "./pages/InvestPage";
 import TamagoxiPage from "./pages/TamagoxiPage";
 import EducationPage from "./pages/EducationPage";
+import HealthPage from "./pages/HealthPage";
+import SeguroPage from "./pages/SeguroPage";
 import "./styles.css";
 
 function AppInner() {
@@ -63,8 +65,26 @@ function AppInner() {
     );
   }
 
-  const item = ({ home: "Home", partners: "Partners", invest: "Invest", tamagoxi: "Tamagoxi", education: "Education", health: "Health" } as const)[menu];
-  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", tamagoxi: "👾", education: "📚", health: "❤️" } as const)[menu];
+  if (menu === "health") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <HealthPage onBack={() => setMenu("home")} />
+      </>
+    );
+  }
+
+  if (menu === "seguro") {
+    return (
+      <>
+        <HamburgerMenu current={menu} onNavigate={setMenu} />
+        <SeguroPage onBack={() => setMenu("home")} />
+      </>
+    );
+  }
+
+  const item = ({ home: "Home", partners: "Partners", invest: "Invest", tamagoxi: "Tamagoxi", education: "Education" } as const)[menu];
+  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", tamagoxi: "👾", education: "📚" } as const)[menu];
 
   return (
     <>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { generateMnemonic, validateMnemonic } from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
 import { useWallet } from "../hooks/useWallet";
+import Title from "../components/Title";
 
 export default function SetupScreen() {
   const { connect, status, error } = useWallet();
@@ -20,94 +21,97 @@ export default function SetupScreen() {
     setImportError(null);
     if (mode === "import") {
       if (!validateMnemonic(mnemonic.trim(), wordlist)) {
-        setImportError("That doesn't look like a valid mnemonic. Check the words and try again.");
+        setImportError("Essas palavras não parecem um mnemonic válido. Confira e tente de novo.");
         return;
       }
     }
     await connect(mnemonic.trim());
   }
 
-  if (mode === "choose") {
-    return (
-      <main className="card">
-        <h1>⚡ spark wallet 🎀</h1>
-        <p className="subtitle">kawaii mainnet Lightning · Breez SDK (Spark)</p>
-        <p className="footer-note">
-          The wallet runs entirely in your browser. Your mnemonic never leaves this device.
-        </p>
-        <div className="setup-buttons">
-          <button type="button" onClick={handleGenerate}>
-            🌟 create new wallet
-          </button>
-          <button type="button" className="secondary" onClick={() => setMode("import")}>
-            📥 import existing wallet
-          </button>
-        </div>
-        {error && <div className="error-banner show">{error}</div>}
-      </main>
-    );
-  }
-
   return (
-    <main className="card">
-      <h1>⚡ spark wallet 🎀</h1>
-      <p className="subtitle">
-        {mode === "generate" ? "back up your mnemonic!" : "enter your mnemonic"}
-      </p>
+    <>
+      <div className="wallet-radial-bg" />
+      <div className="wallet-radial-bg-mask" />
+      <Title>Mitsu btc</Title>
+      <main className="card card-with-title">
+        {mode === "choose" ? (
+          <>
+            <p className="subtitle">⚡ Lightning mainnet · Breez SDK (Spark)</p>
+            <p className="footer-note">
+              A carteira roda totalmente no seu navegador. Seu mnemonic nunca sai deste dispositivo.
+            </p>
+            <div className="setup-buttons">
+              <button type="button" onClick={handleGenerate}>
+                🌟 criar nova carteira
+              </button>
+              <button type="button" className="secondary" onClick={() => setMode("import")}>
+                📥 importar carteira existente
+              </button>
+            </div>
+            {error && <div className="error-banner show">{error}</div>}
+          </>
+        ) : (
+          <>
+            <p className="subtitle">
+              {mode === "generate" ? "faça backup do seu mnemonic!" : "digite seu mnemonic"}
+            </p>
 
-      {mode === "generate" && (
-        <div className="mnemonic-warning">
-          <p>
-            ⚠️ Write down these 12 words and keep them somewhere safe. Anyone with these words
-            controls your funds. If you lose them, your money is gone — there's no password reset.
-          </p>
-        </div>
-      )}
+            {mode === "generate" && (
+              <div className="mnemonic-warning">
+                <p>
+                  ⚠️ Anote estas 12 palavras e guarde em local seguro. Quem tiver essas palavras
+                  controla seus fundos. Se perdê-las, seu dinheiro acaba — não há como recuperar.
+                </p>
+              </div>
+            )}
 
-      <textarea
-        className="mnemonic-display"
-        value={mnemonic}
-        readOnly={mode === "generate"}
-        onChange={mode === "import" ? (e) => setMnemonic(e.target.value) : undefined}
-        placeholder={mode === "import" ? "word1 word2 word3 ... word12" : ""}
-        rows={3}
-        spellCheck={false}
-      />
+            <textarea
+              className="mnemonic-display"
+              value={mnemonic}
+              readOnly={mode === "generate"}
+              onChange={mode === "import" ? (e) => setMnemonic(e.target.value) : undefined}
+              placeholder={mode === "import" ? "palavra1 palavra2 palavra3 ... palavra12" : ""}
+              rows={3}
+              spellCheck={false}
+            />
 
-      {mode === "generate" && (
-        <label className="confirm-check">
-          <input
-            type="checkbox"
-            checked={confirmed}
-            onChange={(e) => setConfirmed(e.target.checked)}
-          />
-          I've backed up my mnemonic somewhere safe
-        </label>
-      )}
+            {mode === "generate" && (
+              <label className="confirm-check">
+                <input
+                  type="checkbox"
+                  checked={confirmed}
+                  onChange={(e) => setConfirmed(e.target.checked)}
+                />
+                Já fiz o backup do meu mnemonic em local seguro
+              </label>
+            )}
 
-      {importError && <div className="error-banner show">{importError}</div>}
-      {error && <div className="error-banner show">{error}</div>}
+            {importError && <div className="error-banner show">{importError}</div>}
+            {error && <div className="error-banner show">{error}</div>}
 
-      <div className="setup-buttons">
-        <button
-          type="button"
-          onClick={handleConnect}
-          disabled={status === "connecting" || (mode === "generate" && !confirmed) || !mnemonic.trim()}
-        >
-          {status === "connecting" ? "connecting…" : "🔐 unlock wallet"}
-        </button>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => {
-            setMode("choose");
-            setMnemonic("");
-            setImportError(null);
-          }}
-        >
-          back
-        </button>
-      </div>
-    </main>
+            <div className="setup-buttons">
+              <button
+                type="button"
+                onClick={handleConnect}
+                disabled={status === "connecting" || (mode === "generate" && !confirmed) || !mnemonic.trim()}
+              >
+                {status === "connecting" ? "conectando…" : "🔐 desbloquear carteira"}
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  setMode("choose");
+                  setMnemonic("");
+                  setImportError(null);
+                }}
+              >
+                voltar
+              </button>
+            </div>
+          </>
+        )}
+      </main>
+    </>
   );
 }

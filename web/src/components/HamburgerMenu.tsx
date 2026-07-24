@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useTheme } from "../hooks/useTheme";
 import { useWallet } from "../hooks/useWallet";
 
 export type MenuItem =
@@ -8,15 +7,17 @@ export type MenuItem =
   | "invest"
   | "tamagoxi"
   | "education"
-  | "health";
+  | "health"
+  | "seguro";
 
 const MENU_ITEMS: { key: MenuItem; label: string; icon: string }[] = [
-  { key: "home", label: "Home", icon: "🏠" },
-  { key: "partners", label: "Partners", icon: "🤝" },
-  { key: "invest", label: "Invest", icon: "📈" },
+  { key: "home", label: "Início", icon: "🏠" },
+  { key: "partners", label: "Parceiros", icon: "🤝" },
+  { key: "invest", label: "Investir", icon: "📈" },
   { key: "tamagoxi", label: "Tamagoxi", icon: "👾" },
-  { key: "education", label: "Education", icon: "📚" },
-  { key: "health", label: "Health", icon: "❤️" },
+  { key: "education", label: "Educação", icon: "📚" },
+  { key: "health", label: "Saúde", icon: "❤️" },
+  { key: "seguro", label: "Seguro", icon: "🛡️" },
 ];
 
 export default function HamburgerMenu({
@@ -27,7 +28,6 @@ export default function HamburgerMenu({
   onNavigate: (item: MenuItem) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const { disconnect } = useWallet();
 
   useEffect(() => {
@@ -84,15 +84,6 @@ export default function HamburgerMenu({
 
             <div className="menu-bottom">
               <button
-                className="menu-item menu-round"
-                type="button"
-                onClick={toggleTheme}
-                aria-label="toggle theme"
-              >
-                <span className="menu-icon">{theme === "light" ? "🌙" : "☀️"}</span>
-              </button>
-
-              <button
                 className="menu-item menu-logout"
                 type="button"
                 onClick={() => {
@@ -101,7 +92,7 @@ export default function HamburgerMenu({
                 }}
               >
                 <span className="menu-icon">🔒</span>
-                <span className="menu-label">Logout</span>
+                <span className="menu-label">Sair</span>
               </button>
             </div>
           </div>
