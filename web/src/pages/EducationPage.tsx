@@ -57,7 +57,7 @@ const RESOURCES = [
   { name: "Breez SDK Docs", icon: "📖", url: "https://sdk-doc.breez.gg/" },
 ];
 
-export default function EducationPage({ onBack }: { onBack: () => void }) {
+export default function EducationPage() {
   const [active, setActive] = useState<string | null>(null);
 
   const sections: Section[] = [

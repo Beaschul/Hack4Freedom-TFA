@@ -60,7 +60,7 @@ function AppInner() {
     return (
       <>
         <HamburgerMenu current={menu} onNavigate={setMenu} />
-        <EducationPage onBack={() => setMenu("home")} />
+        <EducationPage />
       </>
     );
   }
@@ -83,8 +83,24 @@ function AppInner() {
     );
   }
 
-  const item = ({ home: "Início", partners: "Parceiros", invest: "Investir", tamagoxi: "Tamagoxi", education: "Educação" } as const)[menu];
-  const icon = ({ home: "🏠", partners: "🤝", invest: "📈", tamagoxi: "👾", education: "📚" } as const)[menu];
+  const item = (
+    {
+      home: "Início",
+      partners: "Parceiros",
+      invest: "Investir",
+      tamagoxi: "Tamagoxi",
+      education: "Educação",
+    } as const
+  )[menu];
+  const icon = (
+    {
+      home: "🏠",
+      partners: "🤝",
+      invest: "📈",
+      tamagoxi: "👾",
+      education: "📚",
+    } as const
+  )[menu];
 
   return (
     <>
