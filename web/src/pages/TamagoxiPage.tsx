@@ -117,18 +117,22 @@ export default function TamagoxiPage(_props: { onBack: () => void }) {
               <div className="partner-visit-list">
                 {[
                   { name: "Pixel Armor", icon: "⚔️", color: "#611741" },
-                  { name: "Neon Games", icon: "🎮", color: "#404957" },
+                  { name: "Neon Games", icon: "🎮", color: "#9052f9" },
                   { name: "Skin Vault", icon: "🔫", color: "#3D1B4C" },
-                  { name: "Retro Quest", icon: "👾", color: "#663322" },
+                  { name: "Retro Quest", icon: "👾", color: "#c154b2" },
                 ].map((p) => (
                   <button
                     key={p.name}
                     className="partner-visit-btn"
                     type="button"
-                    style={{ background: `linear-gradient(135deg, ${p.color}cc, ${p.color}66)` }}
                     onClick={() => gainXp(3)}
                   >
-                    <span className="partner-icon">{p.icon}</span>
+                    <span
+                      className="partner-icon"
+                      style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}99)` }}
+                    >
+                      {p.icon}
+                    </span>
                     <span className="partner-name">{p.name}</span>
                     <span className="visit-xp">+3 XP</span>
                   </button>

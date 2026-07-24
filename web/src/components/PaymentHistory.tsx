@@ -29,7 +29,7 @@ function getDescription(p: Payment): string {
 
 export default function PaymentHistory({ payments }: { payments: Payment[] | null }) {
   return (
-    <section className="history-section" style={{ marginTop: "60px" }}>
+    <section className="history-section">
       <div className="history-header">
         <div className="history-header-left">
           <Sparkle className="history-header-icon" size={16} strokeWidth={2.5} />
