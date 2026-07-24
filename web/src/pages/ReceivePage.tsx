@@ -7,7 +7,7 @@ export default function ReceivePage({ onBack, onPaid }: { onBack: () => void; on
     <>
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
-      <Title>Receive</Title>
+      <Title>Receber</Title>
       <main className="card card-with-title wallet-page-card">
         <BackButton onBack={onBack} />
         <ReceivePayment onPaid={onPaid} />

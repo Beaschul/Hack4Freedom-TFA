@@ -78,7 +78,7 @@ export default function InvestPage(_props: { onBack: () => void }) {
     <>
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
-      <Title>Invest</Title>
+      <Title>Investir</Title>
 
       <main className="card card-with-title wallet-page-card">
 

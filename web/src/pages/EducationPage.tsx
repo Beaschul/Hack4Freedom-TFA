@@ -405,7 +405,7 @@ export default function EducationPage({ onBack }: { onBack: () => void }) {
     <>
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
-      <Title>Education</Title>
+      <Title>Educação</Title>
       <main className="card card-with-title wallet-page-card">
         <div className="edu-list">
           {sections.map((s) => (

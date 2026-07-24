@@ -83,7 +83,7 @@ function AppInner() {
     );
   }
 
-  const item = ({ home: "Home", partners: "Partners", invest: "Invest", tamagoxi: "Tamagoxi", education: "Education" } as const)[menu];
+  const item = ({ home: "Início", partners: "Parceiros", invest: "Investir", tamagoxi: "Tamagoxi", education: "Educação" } as const)[menu];
   const icon = ({ home: "🏠", partners: "🤝", invest: "📈", tamagoxi: "👾", education: "📚" } as const)[menu];
 
   return (

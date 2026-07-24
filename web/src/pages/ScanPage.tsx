@@ -100,7 +100,7 @@ export default function ScanPage({
 
   return (
     <>
-      <Title>Scan</Title>
+      <Title>Escanear</Title>
       <main className="card card-with-title">
         <BackButton onBack={onBack} />
         <section className="receive-section scan-section">

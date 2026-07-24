@@ -43,7 +43,7 @@ export default function PartnersPage(_props: { onBack: () => void }) {
     <>
       <div className="wallet-radial-bg" />
       <div className="wallet-radial-bg-mask" />
-      <Title>Partners</Title>
+      <Title>Parceiros</Title>
 
       <main className="card card-with-title wallet-page-card">
 
