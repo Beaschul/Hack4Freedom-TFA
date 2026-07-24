@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
 import { useWallet } from "../hooks/useWallet";
+import marketIcon from "../assets/menu-partners.png";
+import tarotIcon from "../assets/menu-invest.png";
+import creditCardIcon from "../assets/menu-seguro.png";
+import bookIcon from "../assets/menu-education.png";
+import tamagoxiIcon from "../assets/tamagoxi-sleeping.png";
+import teaIcon from "../assets/menu-health.png";
+import catIcon from "../assets/menu-home.png";
 
 export type MenuItem =
   | "home"
@@ -10,15 +17,33 @@ export type MenuItem =
   | "health"
   | "seguro";
 
-const MENU_ITEMS: { key: MenuItem; label: string; icon: string }[] = [
-  { key: "home", label: "Início", icon: "🏠" },
-  { key: "partners", label: "Parceiros", icon: "🤝" },
-  { key: "invest", label: "Investir", icon: "📈" },
-  { key: "tamagoxi", label: "Tamagoxi", icon: "👾" },
-  { key: "education", label: "Educação", icon: "📚" },
-  { key: "health", label: "Saúde", icon: "❤️" },
-  { key: "seguro", label: "Seguro", icon: "🛡️" },
+type MenuItemConfig = {
+  key: MenuItem;
+  label: string;
+  iconSide: "start" | "end";
+  iconSrc: string;
+  iconClassName?: string;
+};
+
+const MENU_ITEMS: MenuItemConfig[] = [
+  { key: "partners", label: "Parceiros", iconSide: "end", iconSrc: marketIcon },
+  { key: "invest", label: "Investimento", iconSide: "start", iconSrc: tarotIcon },
+  { key: "seguro", label: "Seguros", iconSide: "end", iconSrc: creditCardIcon },
+  {
+    key: "tamagoxi",
+    label: "Tamagoxi",
+    iconSide: "start",
+    iconSrc: tamagoxiIcon,
+    iconClassName: "menu-card-icon-tamagoxi",
+  },
+  { key: "education", label: "Educação", iconSide: "end", iconSrc: bookIcon },
+  { key: "health", label: "Saúde", iconSide: "start", iconSrc: teaIcon },
+  { key: "home", label: "Início", iconSide: "end", iconSrc: catIcon },
 ];
+
+function MenuIconSlot({ src, className }: { src: string; className?: string }) {
+  return <img className={`menu-card-icon-img ${className ?? ""}`} src={src} alt="" />;
+}
 
 export default function HamburgerMenu({
   current,
@@ -56,6 +81,7 @@ export default function HamburgerMenu({
 
       {open && (
         <div className="menu-overlay" onClick={() => setOpen(false)}>
+          <div className="wallet-radial-bg-mask" />
           <div className="menu-panel" onClick={(e) => e.stopPropagation()}>
             <button
               className="menu-close"
@@ -69,15 +95,26 @@ export default function HamburgerMenu({
               {MENU_ITEMS.map((item) => (
                 <button
                   key={item.key}
-                  className={`menu-item ${current === item.key ? "active" : ""}`}
+                  className={
+                    `menu-item ${current === item.key ? "active" : ""} ${item.iconSide === "start" ? "start" : "end"}`
+                  }
                   type="button"
                   onClick={() => {
                     onNavigate(item.key);
                     setOpen(false);
                   }}
                 >
-                  <span className="menu-icon">{item.icon}</span>
+                  <span className="menu-card-slot">
+                    {item.iconSide === "start" && (
+                      <MenuIconSlot src={item.iconSrc} className={item.iconClassName} />
+                    )}
+                  </span>
                   <span className="menu-label">{item.label}</span>
+                  <span className="menu-card-slot">
+                    {item.iconSide === "end" && (
+                      <MenuIconSlot src={item.iconSrc} className={item.iconClassName} />
+                    )}
+                  </span>
                 </button>
               ))}
             </nav>
@@ -91,7 +128,6 @@ export default function HamburgerMenu({
                   disconnect();
                 }}
               >
-                <span className="menu-icon">🔒</span>
                 <span className="menu-label">Sair</span>
               </button>
             </div>
